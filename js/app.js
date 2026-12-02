@@ -33,6 +33,7 @@ const ICONOS = {
   cerrar: 'M5 5l14 14 M19 5L5 19',
   candado: 'M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3',
   borrar: 'M21 5H9l-6 7 6 7h12z M12 9.5l5 5 M17 9.5l-5 5',
+  pin: 'M12 16v6 M8 3h8l-1.2 6.2L18 13v3H6v-3l3.2-3.8z',
   luz: 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
   luzoff: 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z M4 4l16 16',
 };
@@ -75,7 +76,7 @@ _mq.addEventListener?.('change', e => { reducirMovimiento = e.matches; });
 const CLAVE = 'casos-policiales-v2';
 const leerTodo = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { return {}; } };
 function progreso(id) {
-  return { resueltos: [], secretos: [], ayudas: {}, abierto: {}, bloqueos: {}, notas: '', resuelto: false, ...(leerTodo()[id] || {}) };
+  return { resueltos: [], secretos: [], ayudas: {}, abierto: {}, bloqueos: {}, vistas: [], notas: '', resuelto: false, ...(leerTodo()[id] || {}) };
 }
 function guardar(id, cambios) {
   const todo = leerTodo();
@@ -410,24 +411,30 @@ function alternarAncla(caso, pid) {
   const a = progreso(caso.id).ancladas || [];
   guardar(caso.id, { ancladas: a.includes(pid) ? a.filter(x => x !== pid) : [...a, pid].slice(-4) });
   anclajes?.refrescar?.();
+  document.querySelectorAll('.pin-ancla').forEach(b => b.pintar?.());
 }
+// En la barra de ancladas cada foja es una ficha de una línea; tocarla despliega la foja completa (de a una).
 function panelAncladas(caso, nivel = 'h3') {
   const cont = h('section', { class: 'ancladas', 'aria-label': 'Fojas ancladas' });
-  const desplegadas = new Set();
+  let abierta = null, foco = null;
   const pintar = () => {
     const lista = (progreso(caso.id).ancladas || []).filter(pid => caso.pistas[pid]);
+    if (abierta && !lista.includes(abierta)) abierta = null;
     cont.hidden = !lista.length;
+    const pista = abierta ? caso.pistas[abierta] : null;
     cont.replaceChildren(...(lista.length ? [h(nivel, { class: 'ancladas-t' }, 'Fojas ancladas'),
-      ...lista.map(pid => {
-        const pista = caso.pistas[pid], abierta = desplegadas.has(pid);
-        return h('article', { class: `ancla est-${estiloPista(pista)}` + (abierta ? '' : ' plegada') },
-          h('div', { class: 'ancla-cab' }, h('strong', {}, pista.titulo), h('span', { class: 'foja-num' }, 'Fs. ' + foja(caso, pid))),
-          abierta ? h('div', { class: 'ancla-cuerpo' }, pista.contenido.map(l => h('p', { class: 'linea-doc' }, l)))
-                  : h('p', { class: 'linea-doc previa' }, pista.contenido.join(' · ')),
-          h('div', { class: 'ancla-acciones' },
-            h('button', { class: 'texto', 'aria-expanded': String(abierta), onclick: () => { abierta ? desplegadas.delete(pid) : desplegadas.add(pid); pintar(); } }, abierta ? 'Plegar' : 'Ver completa'),
-            h('button', { class: 'texto', onclick: () => alternarAncla(caso, pid) }, 'Quitar')));
-      })] : []));
+      h('div', { class: 'ancladas-fichas' }, lista.map(pid => {
+        const sel = pid === abierta;
+        return h('button', { class: 'ficha' + (sel ? ' sel' : ''), 'data-pid': pid, 'aria-expanded': String(sel), onclick: () => { abierta = sel ? null : pid; foco = pid; pintar(); } },
+          h('b', {}, 'Fs. ' + foja(caso, pid)), h('span', {}, caso.pistas[pid].titulo));
+      })),
+      pista ? h('article', { class: `ancla est-${estiloPista(pista)}` },
+        h('div', { class: 'ancla-cab' }, h('strong', {}, pista.titulo), h('span', { class: 'foja-num' }, 'Fs. ' + foja(caso, abierta))),
+        h('div', { class: 'ancla-cuerpo' }, pista.contenido.map(l => h('p', { class: 'linea-doc' }, l))),
+        h('div', { class: 'ancla-acciones' },
+          h('button', { class: 'texto', onclick: () => { foco = abierta; abierta = null; pintar(); } }, 'Cerrar'),
+          h('button', { class: 'texto', onclick: () => alternarAncla(caso, abierta) }, 'Quitar de las ancladas'))) : null].filter(Boolean) : []));
+    if (foco) { cont.querySelector(`.ficha[data-pid="${foco}"]`)?.focus({ preventScroll: true }); foco = null; }
   };
   if (anclajes) anclajes.refrescar = pintar;
   pintar();
@@ -439,41 +446,54 @@ function cerrarConsejos() {
   document.querySelectorAll('.consejo').forEach(n => n.remove());
 }
 function consejoAncla() {
-  return h('p', { class: 'consejo' }, h('span', {}, 'Consejo: anclen la foja que necesiten y queda a la vista junto a las cerraduras.'),
+  return h('p', { class: 'consejo' }, h('span', {}, 'Consejo: toquen la chincheta de una foja y queda a la vista junto a las cerraduras.'),
     h('button', { class: 'texto', onclick: cerrarConsejos }, 'Entendido'));
 }
-function botonAncla(caso, pid) {
-  const b = h('button', { class: 'texto' });
-  const pintar = () => { b.textContent = (progreso(caso.id).ancladas || []).includes(pid) ? 'Quitar de las ancladas' : 'Anclar junto a los candados y a la clave'; };
-  b.onclick = () => { alternarAncla(caso, pid); pintar(); cerrarConsejos(); };
-  pintar();
+function pinAncla(caso, pid) {
+  const b = h('button', { class: 'pin-ancla' }, icono('pin'));
+  b.pintar = () => {
+    const on = (progreso(caso.id).ancladas || []).includes(pid);
+    b.setAttribute('aria-pressed', String(on)); b.classList.toggle('puesta', on);
+    b.setAttribute('aria-label', (on ? 'Quitar de las ancladas la foja ' : 'Anclar junto a los candados la foja ') + foja(caso, pid));
+  };
+  b.onclick = () => { alternarAncla(caso, pid); cerrarConsejos(); Sonido.papel(); };
+  b.pintar();
   return b;
 }
+const hayNuevas = () => {
+  const n = document.querySelectorAll('.foja-hoja[data-nueva]').length, b = document.querySelector('.contador-nuevas');
+  if (b) { b.hidden = !n; b.textContent = n === 1 ? '1 foja nueva sin leer' : `${n} fojas nuevas sin leer`; }
+};
 
 // Una foja: papel inclinado sobre la pila que se levanta y se endereza al tocarlo.
-function hoja(caso, pid) {
+function hoja(caso, pid, revelada = false) {
   const pista = caso.pistas[pid];
   const est = estiloPista(pista);
-  const esNueva = nuevas.has(pid);
-  const esAbierta = esNueva || fojasAbiertas.has(caso.id + ':' + pid);
+  const recien = nuevas.has(pid);
+  const sinVer = recien || (revelada && !(progreso(caso.id).vistas || []).includes(pid));   // se queda marcada hasta que la abran o la toquen
+  const esNueva = sinVer;
+  const esAbierta = recien || fojasAbiertas.has(caso.id + ':' + pid);
   const inc = (((hash(pid) % 21) - 10) / 10 * 0.9).toFixed(2);
-  const art = h('article', { class: `foja-hoja est-${est}` + (esAbierta ? ' abierta' : ''), id: 'foja-' + pid, style: `--inc:${inc}deg` });
+  const art = h('article', { class: `foja-hoja est-${est}` + (esAbierta ? ' abierta' : ''), id: 'foja-' + pid, style: `--inc:${inc}deg`, 'data-nueva': esNueva ? '1' : null });
   const interior = h('div', { class: 'foja-interior', id: 'fi-' + pid, inert: esAbierta ? null : '' },
     pista.contenido.map(l => h('p', { class: 'linea-doc' }, l)),
     anclajes && !localStorage.getItem('ls-consejo-ancla') ? consejoAncla() : null,
-    anclajes ? botonAncla(caso, pid) : null,
     pista.imprimible ? h('button', { class: 'texto', onclick: () => imprimir(caso, [pid]) }, 'Imprimir esta foja') : null);
   const cab = h('button', { class: 'foja-cab', 'aria-expanded': String(esAbierta), 'aria-controls': 'fi-' + pid },
     h('span', { class: 'foja-titulo' }, pista.titulo),
     h('span', { class: 'foja-num' }, 'Fs. ' + foja(caso, pid)),
     h('span', { class: 'foja-previa' }, pista.contenido[0]));
   cab.onclick = () => {
+    if (art.hasAttribute('data-nueva')) {
+      guardar(caso.id, { vistas: [...new Set([...(progreso(caso.id).vistas || []), pid])] });
+      art.removeAttribute('data-nueva'); art.querySelector('.sello.esquina')?.remove(); hayNuevas();
+    }
     const ab = art.classList.toggle('abierta');
     cab.setAttribute('aria-expanded', String(ab));
     if (ab) { fojasAbiertas.add(caso.id + ':' + pid); interior.removeAttribute('inert'); Sonido.papel(); } else { fojasAbiertas.delete(caso.id + ':' + pid); interior.setAttribute('inert', ''); }
   };
   if (esNueva) art.append(sello('Nueva', 'rojo', 'esquina'));
-  art.append(cab, h('div', { class: 'foja-cuerpo' }, interior));
+  art.append(cab, anclajes ? pinAncla(caso, pid) : null, h('div', { class: 'foja-cuerpo' }, interior));
   return art;
 }
 
@@ -579,8 +599,8 @@ function vistaInstrucciones() {
 
 /* ================= vistas ================= */
 const LETRA_CHICA = 'LA COMISARÍA NO SE RESPONSABILIZA POR CONCLUSIONES APRESURADAS. TODA PRUEBA DEBE LEERSE COMPLETA ANTES DE ACUSAR. LAS COARTADAS SE VERIFICAN, NO SE CREEN. EL SOSPECHOSO PUEDE GUARDAR SILENCIO; LA EVIDENCIA, NO. LA PRESENTE ACTA CARECE DE VALOR SI FALTA ALGUNA FOJA. ';
-function ventana(alto = '') {
-  return h('div', { class: 'ventana ' + alto },
+function ventana(alto = '', anima = false) {
+  return h('div', { class: 'ventana ' + alto + (anima ? ' anima' : '') },
     h('p', { class: 'letra-chica', 'aria-hidden': 'true' }, LETRA_CHICA.repeat(16)),
     h('div', { class: 'letrero', role: 'img', 'aria-label': NOMBRE },
       h('div', { class: 'censura negra', 'aria-hidden': 'true' }, h('span', {}, h('b', {}, 'Letra'))),
@@ -597,7 +617,7 @@ function vistaEntrada() {
   marcaLuz.checked = AJUSTES.luz;
   montar(h('main', { class: 'entrada' },
     h('h1', { class: 'solo-lectores' }, NOMBRE),
-    ventana('alta'),
+    ventana('alta', true),
     h('p', { class: 'lema' }, 'Un expediente, un celular y toda la mesa pensando. Mejor con la luz baja y el volumen medio.'),
     h('button', { class: 'principal grande', onclick: () => {
       Sonido.activo = marca.checked; localStorage.setItem('fojas-sonido', Sonido.activo ? 'si' : 'no');
@@ -706,13 +726,13 @@ function vistaCaso(id) {
     instrucciones(det => { localStorage.setItem('fojas-instr', '1'); det.open = false; }, !localStorage.getItem('fojas-instr')),
     h('h2', {}, 'Cuerpos del expediente'),
     h('p', { class: 'progreso' }, `${hechos} de ${total} candados resueltos.`),
-    h('ol', { class: 'indice' }, caso.capitulos.map((cap, i) => {
+    h('ol', { class: 'indice' }, caso.capitulos.slice(0, Math.min(caso.capitulos.length, abiertos + 1)).map((cap, i) => {
       const abierto = i < abiertos, hecho = capCompleto(cap, p);
       return h('li', {}, h('button', { class: 'cuerpo' + (hecho ? ' hecho' : '') + (abierto ? '' : ' cerrado'), disabled: !abierto, onclick: () => { Sonido.papel(); vistaCapitulo(id, i); } },
         h('span', { class: 'romano' }, romano(i + 1)),
         h('span', { class: 'cuerpo-titulo' }, cap.titulo, abierto ? null : h('small', {}, 'Se abre al resolver el cuerpo anterior')),
         hecho ? sello('Resuelto', 'violeta', 'chico') : null));
-    })),
+    }), caso.capitulos.length > abiertos + 1 ? h('li', { class: 'mas-cuerpos' }, `Y ${caso.capitulos.length - abiertos - 1} cuerpos más. Se abren de a uno, al resolver el anterior.`) : null),
     todoCompleto(caso, p)
       ? h('button', { class: 'principal ancho', onclick: () => vistaAcusacion(id) }, p.resuelto ? 'Ver la resolución' : 'Presentar la acusación')
       : null,
@@ -887,6 +907,7 @@ function vistaCapitulo(id, i, mantener = false) {
   const reveladas = cap.candados.filter(c => p.resueltos.includes(kCand(cap, c)) && c.revela?.guion);
   const pendientes = cap.candados.filter(c => !c.opcional && !p.resueltos.includes(kCand(cap, c))).length;
   anclajes = { id, refrescar: null };
+  const base = new Set(cap.pistas);
   const resumen = () => h('div', { class: 'resumen-candados' }, h('span', {}, `Candados: ${cap.candados.length - pendientes} de ${cap.candados.length} resueltos`),
     h('div', { class: 'chips' }, cap.candados.map((c, k) => {
       const hecho = p.resueltos.includes(kCand(cap, c));
@@ -900,8 +921,9 @@ function vistaCapitulo(id, i, mantener = false) {
     h('div', { class: 'hoja' }, acta(caso, cap.id, cap.guion, 'Escuchar la escena', `${romano(i + 1)}. ${cap.titulo}`)),
     reveladas.map(c => h('div', { class: 'hoja' }, acta(caso, `${cap.id}-${c.id}`, c.revela.guion, 'Escuchar lo nuevo', cap.titulo))),
     h('h2', {}, 'Fojas de este cuerpo'),
+    h('button', { class: 'contador-nuevas', hidden: true, onclick: () => document.querySelector('.foja-hoja[data-nueva]')?.scrollIntoView({ block: 'center', behavior: reducirMovimiento ? 'auto' : 'smooth' }) }),
     h('p', { class: 'progreso' }, 'Toquen una foja para levantarla. ', h('button', { class: 'texto', onclick: () => document.getElementById('candados')?.scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', block: 'start' }) }, 'Ir a los candados')),
-    h('div', { class: 'pila' }, pistasDeCap(cap, p).map(pid => hoja(caso, pid))),
+    h('div', { class: 'pila' }, pistasDeCap(cap, p).map(pid => hoja(caso, pid, !base.has(pid)))),
     h('div', { class: 'fila' }, h('button', { class: 'secundario', onclick: () => imprimir(caso, pistasDeCap(cap, p)) }, 'Imprimir las fojas')),
     h('h2', { id: 'candados' }, 'Para avanzar'),
     resumen(),
@@ -914,6 +936,7 @@ function vistaCapitulo(id, i, mantener = false) {
   ], mantener);
   nuevas = new Set();
   selladas = new Set();
+  hayNuevas();
 
   // recién abierto un candado: se centra la tarjeta para ver caer el sello y lo que se sumó
   const recien = $app.querySelector('.planilla .sello.cae');

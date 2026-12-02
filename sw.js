@@ -1,4 +1,4 @@
-const CACHE = 'casos-v17';
+const CACHE = 'casos-v19';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'voces.json', 'casos/index.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'fonts/Literata-normal-400-700.woff2', 'fonts/Literata-italic-400-700.woff2',
   'fonts/BarlowCondensed-normal-500.woff2', 'fonts/BarlowCondensed-normal-600.woff2', 'fonts/BarlowCondensed-normal-700.woff2',

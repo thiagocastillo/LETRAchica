@@ -127,7 +127,7 @@ button.texto { background: none; border: 0; padding: 10px 0; min-height: 44px; f
 .pila { display: flex; flex-direction: column; gap: 12px; margin: 10px 0; }
 .foja-hoja { position: relative; background: radial-gradient(ellipse at 50% -8%, rgba(255, 240, 205, .5), transparent 66%), var(--papel) var(--grano); border-radius: 2px; box-shadow: var(--sombra-papel); transform: rotate(var(--inc, 0deg)); transition: transform 220ms var(--ease-out); padding-right: 16px; }
 .foja-hoja.abierta { transform: rotate(0) scale(1.012); box-shadow: 0 16px 28px -6px rgba(0, 0, 0, .7), 0 3px 5px rgba(0, 0, 0, .4); z-index: 2; }
-.foja-cab { display: block; position: relative; width: 100%; text-align: left; background: none; border: 0; padding: 14px 64px 12px 0; color: var(--tinta); }
+.foja-cab { display: block; position: relative; width: 100%; text-align: left; background: none; border: 0; padding: 14px 108px 12px 0; color: var(--tinta); }
 .foja-cab::after { content: ''; position: absolute; right: 5px; top: 38px; width: 8px; height: 8px; border-right: 2px solid var(--gris); border-bottom: 2px solid var(--gris); transform: rotate(45deg); transition: transform 200ms var(--ease-out); }
 .foja-hoja.abierta .foja-cab::after { transform: translateY(5px) rotate(-135deg); }
 .foja-titulo { display: block; font: 700 1.25rem/1.1 var(--titulo); }
@@ -361,8 +361,8 @@ fieldset legend + * { clear: both; }
 @media (prefers-reduced-motion: reduce) {
   body.encendida .luz, .panel-cerradura.mal, .panel-cerradura.abre { animation: none !important; }
   .sello.cae, .escena, .titulo-cuerpo, .romano.enorme, .titulo-cuerpo h1, .titulo-cuerpo .tc-titulo, .titulo-cuerpo-pie,
-  .monograma, .escena-quien, .escena-narra, .escena-texto { animation: fundir 150ms ease-out both !important; }
-  .foja-hoja, .foja-cuerpo, .foja-cab::after, .transcripcion summary::before, .instrucciones summary::before, .luz, .titulo-cuerpo,
+  .monograma, .escena-quien, .escena-narra, .escena-texto, .ventana.anima .censura, .ventana.anima .letrero small, .ventana.anima .letra-chica { animation: fundir 150ms ease-out both !important; }
+  .foja-hoja, .foja-cuerpo, .foja-cab::after, .pin-ancla, .transcripcion summary::before, .instrucciones summary::before, .luz, .titulo-cuerpo,
   .carpeta, .cuerpo, .principal, .secundario, .tecla { transition: none !important; }
 }
 
@@ -386,3 +386,27 @@ fieldset legend + * { clear: both; }
 .hoja.nube h3 { margin: 0 0 6px; }
 .codigo-partida { font: 700 1.35rem var(--registro, 'Share Tech Mono', monospace); letter-spacing: .08em; text-align: center; padding: 10px 6px; margin: 10px 0; border: 2px dashed rgba(27, 36, 48, .5); user-select: all; overflow-wrap: anywhere; }
 .hoja.nube .progreso { color: var(--gris); margin: 8px 0; }
+
+/* chincheta para anclar */
+.pin-ancla { position: absolute; top: 6px; right: 62px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--gris); transition: transform 140ms var(--ease-out), color 140ms; }
+.pin-ancla .ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(35deg); }
+.pin-ancla.puesta { color: var(--violeta); }
+.pin-ancla.puesta .ico { fill: currentColor; }
+.pin-ancla:active { transform: scale(.9); }
+/* ancladas: fichas de una línea */
+.ancladas { padding: 10px 12px 12px; }
+.ancladas-fichas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.ficha { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; max-width: 100%; padding: 4px 12px; border: 2px solid transparent; border-radius: 3px; background: var(--papel) var(--grano); color: var(--tinta); font: 500 .95rem var(--titulo); text-align: left; }
+.ficha b { flex: none; font: 700 .95rem var(--titulo); color: var(--gris); }
+.ficha span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 11ch; }
+.ficha.sel { border-color: var(--violeta); }
+.ancladas .ancla { margin: 10px 0 0; }
+/* contador de fojas nuevas y cuerpos bloqueados */
+.contador-nuevas { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 6px; padding: 6px 14px; border: 0; border-radius: 3px; background: var(--rojo); color: #FFF6E8; font: 600 1rem var(--titulo); letter-spacing: .03em; }
+.contador-nuevas[hidden] { display: none; }
+.mas-cuerpos { margin: 12px 0; padding: 12px 16px; border: 2px dashed rgba(233, 228, 214, .28); border-radius: 3px; color: var(--suave); font-size: .92rem; }
+/* cartel: entrada con golpe de sello */
+.ventana.anima .censura.negra { animation: fundir 180ms var(--ease-out) both; }
+.ventana.anima .censura.roja { transform-origin: 50% 0; animation: barra-sello 320ms 220ms cubic-bezier(.2, .9, .3, 1.15) both; }
+.ventana.anima .letrero small, .ventana.anima .letra-chica { animation: fundir 320ms 480ms var(--ease-out) both; }
+@keyframes barra-sello { 0% { opacity: 0; transform: translateY(-26px) scaleY(1.35); } 60% { opacity: 1; transform: translateY(2px) scaleY(.97); } 100% { opacity: 1; transform: none; } }

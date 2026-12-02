@@ -42,3 +42,9 @@
 
 ## Cartel de la portada («Letra chica», tachada)
 Reemplaza la ventana con lluvia. Fondo de letra chica legal (Cutive Mono, aria-hidden) con tres barras tipo censura: LETRA (negra), CHICA (roja) y «Casos policiales» (negra). Tamaños en `cqw` (el cartel es un contenedor), alto 236 px; la versión `alta` se usa en la entrada. Diseñado en Figma (archivo «Letra chica - portada», propuesta 3 «Censurado»). Sin lluvia ni halo; la lluvia solo queda en el sonido ambiente.
+
+## Mejoras de la crítica (fojas y cuerpos)
+- Cada foja tiene una chincheta (44 px) junto a «Fs. N» para anclarla; las ancladas se ven como fichas de una línea y se despliegan de a una.
+- Las fojas reveladas por un candado quedan marcadas «Nueva» hasta que se las toca; un contador arriba lista cuántas faltan (se guarda en `vistas`).
+- El índice muestra los cuerpos abiertos más el siguiente; el resto se resume en una línea.
+- El cartel hace entrar la barra roja como un sello (solo en la pantalla de entrada).
