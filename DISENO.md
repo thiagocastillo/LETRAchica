@@ -39,3 +39,6 @@
 4. **Impresión:** hoja con las pistas del capítulo lista para imprimir
 5. **Generador de casos con IA** + validador de reglas
 6. **Ambientación:** sonidos, música, estilo visual
+
+## Cartel de la portada («Letra chica», tachada)
+Reemplaza la ventana con lluvia. Fondo de letra chica legal (Cutive Mono, aria-hidden) con tres barras tipo censura: LETRA (negra), CHICA (roja) y «Casos policiales» (negra). Tamaños en `cqw` (el cartel es un contenedor), alto 236 px; la versión `alta` se usa en la entrada. Diseñado en Figma (archivo «Letra chica - portada», propuesta 3 «Censurado»). Sin lluvia ni halo; la lluvia solo queda en el sonido ambiente.

@@ -578,10 +578,14 @@ function vistaInstrucciones() {
 }
 
 /* ================= vistas ================= */
+const LETRA_CHICA = 'LA COMISARÍA NO SE RESPONSABILIZA POR CONCLUSIONES APRESURADAS. TODA PRUEBA DEBE LEERSE COMPLETA ANTES DE ACUSAR. LAS COARTADAS SE VERIFICAN, NO SE CREEN. EL SOSPECHOSO PUEDE GUARDAR SILENCIO; LA EVIDENCIA, NO. LA PRESENTE ACTA CARECE DE VALOR SI FALTA ALGUNA FOJA. ';
 function ventana(alto = '') {
   return h('div', { class: 'ventana ' + alto },
-    h('div', { class: 'lluvia lejos' }), h('div', { class: 'lluvia' }),
-    h('div', { class: 'letrero', role: 'img', 'aria-label': NOMBRE }, h('span', { 'aria-hidden': 'true' }, h('b', {}, 'Letra'), h('sup', {}, '*')), h('small', { 'aria-hidden': 'true' }, '* chica. Casos policiales.')));
+    h('p', { class: 'letra-chica', 'aria-hidden': 'true' }, LETRA_CHICA.repeat(16)),
+    h('div', { class: 'letrero', role: 'img', 'aria-label': NOMBRE },
+      h('div', { class: 'censura negra', 'aria-hidden': 'true' }, h('span', {}, h('b', {}, 'Letra'))),
+      h('div', { class: 'censura roja', 'aria-hidden': 'true' }, h('span', {}, 'Chica')),
+      h('small', { 'aria-hidden': 'true' }, 'Casos policiales')));
 }
 
 function vistaEntrada() {
