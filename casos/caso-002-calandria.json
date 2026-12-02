@@ -1,0 +1,679 @@
+{
+  "id": "caso-002",
+  "titulo": "La última copa de Aurelio Montenegro",
+  "tipo": "asesinato",
+  "dificultad": 3,
+  "duracion_min": 150,
+  "espera_ayuda_min": 8,
+
+  "personajes": {
+    "narrador":   { "nombre": "Narrador", "voz": "narrador" },
+    "detective":  { "nombre": "Inspector Ferrer", "voz": "detective" },
+    "aurelio":    { "nombre": "Aurelio Montenegro", "voz": "aurelio" },
+    "contestador":{ "nombre": "Contestador automático", "voz": "mujer_joven" },
+    "valeria":    { "nombre": "Valeria Quesada", "rol": "Segunda esposa de Aurelio", "voz": "mujer_media",
+      "ficha": [
+        { "desde": 1, "texto": "46 años. Casada con Aurelio desde hace 8 años." },
+        { "desde": 4, "texto": "Con el testamento vigente recibiría el 20% del patrimonio." }
+      ] },
+    "ignacio":    { "nombre": "Ignacio Montenegro", "rol": "Hijo mayor, administra la estancia", "voz": "hombre_joven",
+      "ficha": [
+        { "desde": 1, "texto": "Administra la estancia La Calandria y la empresa familiar." },
+        { "desde": 2, "texto": "Debe 80.000 dólares a una financiera y le pidió un adelanto a su padre." }
+      ] },
+    "julieta":    { "nombre": "Julieta Montenegro", "rol": "Hija, abogada", "voz": "mujer_joven",
+      "ficha": [
+        { "desde": 1, "texto": "Abogada con estudio propio en Buenos Aires. Hija de la primera esposa de Aurelio." },
+        { "desde": 1, "texto": "Se ofreció a ayudar con los papeles de su padre." }
+      ] },
+    "bermudez":   { "nombre": "Dr. Fermín Bermúdez", "rol": "Médico de la familia", "voz": "hombre_mayor",
+      "ficha": [
+        { "desde": 1, "texto": "67 años. Médico de cabecera y amigo de Aurelio desde hace 30 años." },
+        { "desde": 1, "texto": "Recetó la digoxina que tomaba Aurelio." }
+      ] },
+    "hernan":     { "nombre": "Hernán Soto", "rol": "Capataz de la estancia", "voz": "capataz",
+      "ficha": [
+        { "desde": 1, "texto": "58 años. 25 años trabajando para la familia. Se ocupa del grupo electrógeno." }
+      ] },
+    "lorca":      { "nombre": "Esteban Lorca", "rol": "Desarrollador inmobiliario", "voz": "espana_hombre",
+      "ficha": [
+        { "desde": 1, "texto": "43 años. Valenciano, vive en Buenos Aires hace diez años." },
+        { "desde": 1, "texto": "Quería comprar tierras de la estancia." }
+      ] },
+    "camila":     { "nombre": "Camila Ruiz", "rol": "Ama de llaves", "voz": "empleada",
+      "ficha": [
+        { "desde": 1, "texto": "29 años. Trabaja en la casa hace cuatro años. Atendió la cena." }
+      ] }
+  },
+
+  "intro": [
+    { "habla": "narrador", "texto": "Estancia La Calandria, cerca de Chascomús. Domingo, siete y cuarenta de la mañana. Después de una noche de tormenta, el camino de acceso por fin está transitable." },
+    { "habla": "narrador", "texto": "La noche anterior, la familia Montenegro celebró los cincuenta años de su empresa con una cena. A las once y diez, Valeria encontró a su marido, Aurelio, caído sobre el escritorio de su estudio. Muerto." },
+    { "habla": "detective", "texto": "Soy el inspector Ferrer. El médico de la familia certificó un infarto, pero algo no me cierra y pedí una autopsia. Hay siete personas en esta casa que pasaron la noche bajo el mismo techo. Una de ellas sabe más de lo que dice." },
+    { "habla": "detective", "texto": "Va a ser un caso largo. Vamos a leer cada declaración, cruzar cada hora y no dar nada por cierto hasta que lo podamos probar. Los códigos que van a ir ingresando son las conclusiones que ustedes sacan; no hay atajos. Empecemos por la casa." }
+  ],
+
+  "capitulos": [
+    {
+      "id": "cap1",
+      "titulo": "La casa en la tormenta",
+      "guion": [
+        { "habla": "detective", "texto": "Primero, lo básico: dónde estaba cada uno y qué pasó con la luz. El estudio de Aurelio está en la planta baja, entre la biblioteca y la galería. Revisen el plano." },
+        { "habla": "narrador", "texto": "En la mesa del comedor todavía están las sillas como se dejaron anoche. Camila, el ama de llaves, anotó cómo se habían sentado todos antes de que llegara la policía." },
+        { "habla": "camila", "texto": "Yo ordené la mesa y numeré las sillas para no olvidarme, inspector. Del uno al seis, en el sentido de las agujas del reloj, empezando por la cabecera, que es la silla de don Aurelio." },
+        { "habla": "detective", "texto": "También necesito entender qué pasó con el apagón. Hernán Soto lleva el registro del grupo electrógeno, y Camila fue la última en ver con vida a Aurelio." }
+      ],
+      "pistas": ["p_plano", "p_mesa", "p_generador", "p_camila_apagon"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "numero",
+          "pregunta": "La mesa redonda tiene 6 sillas numeradas en sentido horario desde la cabecera. Con las declaraciones, ubiquen a cada comensal. Ingresen el número de silla de Valeria, de Julieta y de Lorca, en ese orden, pegados (3 dígitos).",
+          "codigo": "254",
+          "ayudas": [
+            "Empiecen por lo que se sabe seguro: Aurelio en la silla 1 y Lorca enfrente.",
+            "Valeria e Ignacio están a los costados de Aurelio. Una de esas dos sillas es la 2 y la otra la 6; el doctor viene justo después de Valeria en sentido horario.",
+            "Valeria está en la 2 (así el doctor queda en la 3). Julieta, al lado de Lorca, solo puede estar en la 5."
+          ]
+        },
+        {
+          "id": "c2", "tipo": "numero",
+          "pregunta": "¿A qué hora (HHMM) vio Camila por última vez con vida a Aurelio? Usen el registro del generador y su declaración.",
+          "codigo": "2219",
+          "ayudas": [
+            "Camila no dice la hora exacta: dice cuánto tardó después de que se cortó la luz.",
+            "El registro del generador dice a qué hora se cortó la luz.",
+            "La luz se cortó a las 22:15 y Camila llegó a los cuatro minutos."
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "cap2",
+      "titulo": "Siete versiones",
+      "guion": [
+        { "habla": "detective", "texto": "Interrogué a todos esta mañana. Escuchen con atención: casi todos mienten un poco, y no siempre por culpa." },
+        { "habla": "valeria", "texto": "Mi marido bajó de su estudio a las siete y veinticinco. Cerró con llave, como siempre; la llave la llevaba en el bolsillo del chaleco. Tomamos el aperitivo en el living con Ignacio, el doctor y el señor Lorca. Julieta bajó pasadas las ocho menos cinco. Cenamos a las ocho; el brindis fue a las nueve y media. A las diez menos cuarto Aurelio se levantó para ir a su estudio a preparar unos papeles. No lo vi más hasta las once y diez, cuando fui a ver por qué tardaba." },
+        { "habla": "detective", "texto": "¿Tenía algún problema con su marido, señora?" },
+        { "habla": "valeria", "texto": "Ninguno. Y no, nunca consulté a ningún abogado por ningún divorcio, si es eso lo que insinúa." },
+        { "habla": "ignacio", "texto": "Sí, discutí con mi padre. Fui a su estudio a las diez en punto y le pedí un adelanto de ochenta mil dólares; le debo plata a una financiera. Me dijo: «Aguantá hasta el lunes, hijo, que el lunes cambia todo». Me fui a las diez y ocho, enojado. Salí a la galería y me senté a tomar mate con Hernán hasta que se cortó la luz." },
+        { "habla": "julieta", "texto": "Llegué el viernes. Ayer a las siete y media subí a mi cuarto a cambiarme y bajé a las ocho menos dos al aperitivo. Mi padre brindó con champán, estaba contento. A las diez y cuarto estaba en el living con todos cuando se fue la luz. Soy abogada: si necesitan ordenar los papeles de mi padre, cuenten conmigo. Y miren bien a Ignacio, que debe plata." },
+        { "habla": "bermudez", "texto": "Llegué a las cinco de la tarde, como cada semana. Estuve con Aurelio en el estudio de cinco y diez a seis menos veinte: presión normal, buen ánimo. Después descansé en mi cuarto hasta el aperitivo. Le receté digoxina de un cuarto de miligramo: un comprimido por noche desde el primero de junio. El viernes trece tomó el décimo tercero. A las once y diez certifiqué un infarto." },
+        { "habla": "hernan", "texto": "Yo estuve entre el galpón y la galería, controlando el generador. A las diez y diez llegó Ignacio con cara de pocos amigos y nos pusimos a tomar mate. A las diez y cuarto se cortó la luz y a las diez y veintidós arrancó el grupo. No vi nada raro." },
+        { "habla": "lorca", "texto": "Esteban Lorca. Llegué a la estancia a las siete y cinco. Antes, a las seis y diez, llamé a Aurelio al teléfono fijo del estudio, desde mi hotel en Chascomús, para hablar de unos lotes. Hablamos unos veinte minutos. Vine a cerrar una compra. En la cena me pusieron enfrente del anfitrión; a Julieta la tuve a mi lado. Aurelio se retiró a las diez menos cuarto." },
+        { "habla": "camila", "texto": "A las cinco y media llené el decantador del estudio con whisky de una botella nueva, como todos los días, y lo dejé limpio. Don Aurelio siempre cerraba con llave el estudio cuando salía. Yo estuve sirviendo la cena y la mesa hasta cerca de las diez." }
+      ],
+      "pistas": ["p_actas", "p_cartera_valeria"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "texto",
+          "pregunta": "Entre las 22:00 y el apagón, una persona habló con Aurelio y se fue enojada; después Camila lo vio con vida. ¿Quién fue la última persona, además de Camila, en hablar con Aurelio con vida? (nombre de pila)",
+          "codigo": "ignacio",
+          "ayudas": [
+            "Busquen quién entró al estudio después de que Aurelio se retiró de la cena.",
+            "Hay una discusión por dinero a las diez.",
+            "Ignacio estuvo con él hasta las 22:08. Después Aurelio solo recibió a Camila."
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "cap3",
+      "titulo": "El diario de Aurelio",
+      "guion": [
+        { "habla": "detective", "texto": "En el cajón del escritorio apareció un diario personal. Las entradas anteriores están escritas normalmente, pero la última página, la del sábado, está en clave." },
+        { "habla": "detective", "texto": "Aurelio no era un hombre que cifrara por capricho. Si escribió así, es porque no quería que alguien de esta casa lo leyera. Y a su lado había un marcador de libro con una inscripción." }
+      ],
+      "pistas": ["p_diario_previo", "p_diario_cifrado", "p_marcador"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "texto",
+          "pregunta": "Descifren la última página del diario. ¿Cómo se llama el escribano con el que Aurelio tenía cita el lunes? (apellido)",
+          "codigo": "paredes",
+          "revela": {
+            "pistas": ["p_diario_descifrado"],
+            "guion": [
+              { "habla": "aurelio", "texto": "Sábado catorce de junio. Lorca me llamó a las dieciocho. Los lotes catorce, quince y dieciséis ya no son míos. Hay una escritura con mi firma del tres de marzo. Yo no firmé nada." },
+              { "habla": "aurelio", "texto": "El lunes a las nueve me espera el escribano Paredes. Testamento nuevo y denuncia. Quien lo hizo sabrá que yo lo sé. La caja se abre con los nacimientos de mis hijos. El menor primero. Día y mes." }
+            ]
+          },
+          "ayudas": [
+            "Piensen en un método de cifrado clásico asociado a un emperador romano.",
+            "Es un cifrado César: cada letra se corrió siempre la misma cantidad de lugares en el abecedario.",
+            "El marcador dice «7»: cada letra se desplazó 7 lugares hacia adelante. Para leerlo, retrocedan 7 (la H pasa a ser A)."
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "cap4",
+      "titulo": "La caja fuerte",
+      "guion": [
+        { "habla": "detective", "texto": "Detrás del cuadro del estudio hay una caja fuerte empotrada con teclado numérico. Si Aurelio guardó algo importante, está ahí." },
+        { "habla": "detective", "texto": "El diario ya les dijo cómo abrirla. Necesitan la ficha familiar para saber quién es el menor." }
+      ],
+      "pistas": ["p_ficha_familiar", "p_caja"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "numero",
+          "pregunta": "Abran la caja fuerte. Ingresen los 8 dígitos de la combinación.",
+          "codigo": "17110309",
+          "revela": {
+            "pistas": ["p_testamento_vigente", "p_borrador", "p_escritura", "p_cita_escribano"],
+            "guion": [
+              { "habla": "detective", "texto": "La caja se abrió. Hay un testamento vigente, un borrador escrito a mano por Aurelio, la copia de una escritura y una tarjeta de escribanía. Léanlos con calma. Piensen una cosa: ¿a quién le conviene que ese borrador se firme el lunes... y a quién no?" }
+            ]
+          },
+          "ayudas": [
+            "El diario dice quién va primero y qué datos usar: día y mes de nacimiento de los dos hijos.",
+            "«El menor primero»: el hijo con el año de nacimiento más reciente.",
+            "Julieta (1986) es menor que Ignacio (1981): 1711 y después 0309."
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "cap5",
+      "titulo": "El laboratorio",
+      "guion": [
+        { "habla": "detective", "texto": "Llegaron los resultados preliminares de la autopsia. Aurelio no murió de un infarto natural: lo mató una sobredosis de digoxina, el mismo remedio que tomaba para el corazón." },
+        { "habla": "detective", "texto": "Ahora hay que responder dos preguntas: cuánto veneno se necesitó, y cuándo pudo ser colocado. Y recuerden: el que lo hizo no tuvo que estar presente cuando Aurelio murió." }
+      ],
+      "pistas": ["p_informe_forense", "p_analisis", "p_ticket_farmacia", "p_blister"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "numero",
+          "pregunta": "¿Cuántos comprimidos de digoxina faltan en el blister, y cuántos miligramos suman? Ingresen primero la cantidad de comprimidos y después los miligramos sin coma (ej.: 5 comprimidos de 0,25 mg = 1,25 mg → 5 y 125 → «5125»).",
+          "codigo": "1435",
+          "ayudas": [
+            "Calculen cuántos comprimidos debería haber si solo hubiera tomado uno por noche.",
+            "Compró 30 el 1 de junio y tomó uno cada noche hasta el viernes 13 inclusive: 13 comprimidos. Luego resten lo que quedó.",
+            "30 − 13 = 17 deberían quedar; quedan 3; faltan 14. Cada uno es de 0,25 mg: 14 × 0,25 = 3,5 mg."
+          ]
+        },
+        {
+          "id": "c2", "tipo": "numero",
+          "pregunta": "El decantador solo pudo ser envenenado mientras el estudio estuvo vacío y cerrado con llave. Según los testimonios, ¿entre qué dos horas fue eso? Ingresen la hora de inicio y la de fin (HHMM HHMM), pegadas (8 dígitos).",
+          "codigo": "19252145",
+          "ayudas": [
+            "Busquen cuándo Aurelio salió del estudio cerrándolo con llave, y cuándo volvió a entrar.",
+            "Valeria dice cuándo bajó y cerró. Valeria, Bermúdez y Lorca dicen cuándo se retiró de la mesa para ir al estudio.",
+            "Cerró a las 19:25 y volvió a las 21:45."
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "cap6",
+      "titulo": "La galería",
+      "guion": [
+        { "habla": "detective", "texto": "El estudio estaba cerrado con llave, y la llave no salió del bolsillo de Aurelio. Pero la puerta-ventana que da a la galería se abre con un empujón. Si alguien entró, entró por ahí. Y dejó rastros en el barro." },
+        { "habla": "detective", "texto": "El técnico sacó un molde de yeso de una huella. Fíjense también en la agenda de internos de la casa: algunas personas no contaron todo en la primera declaración." }
+      ],
+      "pistas": ["p_huella", "p_tabla_talles", "p_botas", "p_agenda"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "numero",
+          "pregunta": "Con el largo de la huella y la tabla, determinen el talle de calzado. ¿Cuántas personas de la casa calzan ese talle? Ingresen el talle seguido de la cantidad (3 dígitos).",
+          "codigo": "372",
+          "revela": {
+            "pistas": ["p_decl_hernan2"],
+            "guion": [
+              { "habla": "hernan", "texto": "Perdone, inspector. No le conté todo. A las ocho menos diez hacía la ronda del combustible del generador. Desde el costado de la galería vi a una figura con piloto amarillo y la capucha puesta, de espaldas, parada frente a la puerta-ventana del estudio. Pensé que era la señora Valeria que había salido a fumar. No quise meterla en problemas. Después me olvidé." }
+            ]
+          },
+          "ayudas": [
+            "La huella mide 24,5 cm. Busquen ese largo en la tabla.",
+            "El talle es 37. Ahora fíjense en las botas del botinero.",
+            "Hay dos personas con talle 37 en la casa."
+          ]
+        },
+        {
+          "id": "c2", "tipo": "texto",
+          "pregunta": "Hernán vio a alguien con un piloto amarillo frente a la ventana del estudio. Hay dos pilotos amarillos en la casa y dos personas con talle 37. Escriban el nombre de pila de quien fue y, pegada, la hora a la que Hernán la vio (HHMM). Ej.: «Pedro2030».",
+          "codigo": "julieta1950",
+          "ayudas": [
+            "Necesitan la segunda declaración de Hernán (se desbloquea al resolver el primer candado) y la de Camila.",
+            "Camila no declaró todo. En la agenda hay un número interno que sirve para volver a llamarla; pruébenlo en «Código secreto» desde el caso.",
+            "Camila ubica a Valeria en el living a las 19:45 y dice quién faltaba. Hernán vio la figura a las ocho menos diez."
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "cap7",
+      "titulo": "Calandria",
+      "guion": [
+        { "habla": "detective", "texto": "Hay un nombre que se repite en los papeles: Calandria Inversiones. Es la sociedad a la que figuran vendidos los lotes. Esteban Lorca entregó voluntariamente la oferta que recibió y el comprobante de lo que pagó." },
+        { "habla": "detective", "texto": "Revisen las tarjetas que encontramos en la casa y las habitaciones. Un mismo teléfono tiene que aparecer en dos lugares distintos." }
+      ],
+      "pistas": ["p_oferta", "p_transferencia", "p_tarjetas", "p_nota_bermudez"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "numero",
+          "pregunta": "Un número de teléfono figura en la oferta de Calandria y también en la tarjeta de una persona de la casa. Ingresen los 8 dígitos, sin guion.",
+          "codigo": "43119087",
+          "revela": {
+            "pistas": ["p_registro_srl"],
+            "guion": [
+              { "habla": "lorca", "texto": "Inspector, se lo cuento todo. Calandria me ofreció los lotes con un buen descuento y les adelanté una seña de trescientos sesenta mil dólares. Esa tarde llamé a Aurelio para confirmar que era el dueño. Se quedó en silencio. Y después me dijo: «Esteban, yo no vendí nada». Le pedí que no hiciera nada hasta hablar el lunes. Vine a la cena para mirarlo a los ojos." }
+            ]
+          },
+          "ayudas": [
+            "Miren los datos de contacto al pie de la oferta de Calandria.",
+            "Comparalos con las tarjetas personales.",
+            "El teléfono termina en 9087. Está en la tarjeta de Julieta."
+          ]
+        },
+        {
+          "id": "c2", "tipo": "numero",
+          "pregunta": "Según la oferta, ¿cuántos dólares era el precio total de los tres lotes? (sin puntos)",
+          "codigo": "1200000",
+          "ayudas": [
+            "Sumen las hectáreas de los tres lotes.",
+            "300 hectáreas en total.",
+            "300 × 4.000 = 1.200.000. Con eso se comprueba que la seña de 360.000 es el 30%."
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "cap8",
+      "titulo": "La reconstrucción",
+      "guion": [
+        { "habla": "detective", "texto": "Tenemos casi todo. Antes de acusar a nadie, quiero que reconstruyan la noche completa en orden. Las horas están desperdigadas en las declaraciones, los registros y las pruebas." },
+        { "habla": "detective", "texto": "Cada hecho tiene una letra. Ordenen los ocho hechos del más temprano al más tardío y escriban las letras en ese orden. Si lo logran, sabrán quién tuvo la oportunidad y cuándo." }
+      ],
+      "pistas": ["p_eventos"],
+      "candados": [
+        {
+          "id": "c1", "tipo": "texto",
+          "pregunta": "Ordenen los ocho hechos cronológicamente, del primero al último, y escriban las ocho letras seguidas.",
+          "codigo": "KRMTPSNL",
+          "ayudas": [
+            "Cada hecho tiene una hora en alguna pista o declaración. Armen una lista con las horas.",
+            "Los dos extremos: el decantador se llena a las 17:30 y Camila ve a Aurelio con vida a las 22:19.",
+            "El orden empieza K, R, M, T… y termina N, L."
+          ]
+        }
+      ]
+    }
+  ],
+
+  "secretos": [
+    {
+      "id": "s1", "codigo": "47935521", "desde": 2,
+      "titulo": "Mensaje del contestador del Estudio Beltrán",
+      "guion": [
+        { "habla": "contestador", "texto": "Estudio Beltrán y Asociados, derecho de familia. Estamos fuera de horario. Si usted es la señora Quesada: le confirmamos que el convenio de separación está listo para firmar el lunes. Gracias." }
+      ],
+      "pistas": ["p_contestador"]
+    },
+    {
+      "id": "s2", "codigo": "215", "desde": 6,
+      "titulo": "Camila: segunda declaración",
+      "guion": [
+        { "habla": "camila", "texto": "Perdón, inspector. No dije todo porque pensé que no importaba. A las seis y media vi a la señorita Julieta parada en el pasillo de la biblioteca, pegada a la puerta del estudio. Me dijo que buscaba un libro. Después, a las ocho menos cuarto, serví canapés en el living: estaban don Aurelio, la señora Valeria, don Ignacio, el doctor y el señor Lorca. La señorita Julieta no estaba. Bajó a las ocho menos dos, con el pelo mojado. Y a las ocho y diez colgué los pilotos amarillos en el perchero del hall: el de la señora Valeria estaba seco. El de la señorita Julieta, empapado." }
+      ],
+      "pistas": ["p_decl_camila2"]
+    }
+  ],
+
+  "pistas": {
+    "p_plano": {
+      "titulo": "Plano de la planta baja", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "ESTANCIA LA CALANDRIA · PLANTA BAJA",
+        "1 Hall (perchero y botinero)   2 Comedor (mesa redonda, 6 sillas)   3 Living",
+        "4 Biblioteca   5 Estudio de Aurelio   6 Cocina   7 Galería (techada, recorre el frente y el costado este)",
+        "Estudio (5): puerta al pasillo. Aurelio la cerraba con llave cada vez que salía; llave única, la llevaba en el chaleco.",
+        "Estudio (5): puerta interna a la Biblioteca, condenada con una cómoda desde hace años.",
+        "Estudio (5): puerta-ventana a la galería. Pestillo interior sin trabar; desde afuera cede con un empujón.",
+        "La galería queda a unos 12 metros del living, sin vista directa."
+      ]
+    },
+    "p_mesa": {
+      "titulo": "Declaraciones sobre la mesa", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "CAMILA (ama de llaves): «Las sillas están numeradas del 1 al 6 en el sentido de las agujas del reloj. La 1 es la cabecera.»",
+        "AURELIO: ocupaba la cabecera (silla 1).",
+        "LORCA: «Me sentaron justo enfrente de nuestro anfitrión.»",
+        "VALERIA: «Estaba junto a mi marido. Después de mí, siguiendo las agujas del reloj, se sentaba el doctor.»",
+        "IGNACIO: «Yo estaba al lado de mi padre, del lado opuesto a Valeria.»",
+        "JULIETA: «Estaba pegada al señor Lorca, hablando de arquitectura.»"
+      ]
+    },
+    "p_generador": {
+      "titulo": "Registro del grupo electrógeno", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "REGISTRO DE HERNÁN SOTO · SÁBADO",
+        "22:15  Corte de red por la tormenta. Se apaga toda la casa.",
+        "22:22  Arranca el grupo electrógeno. Vuelve la luz.",
+        "22:31  Todo normal.",
+        "Nota: el reloj eléctrico del estudio quedó detenido a las 22:15."
+      ]
+    },
+    "p_camila_apagon": {
+      "titulo": "Declaración de Camila sobre el apagón", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "«Cuando se cortó la luz agarré velas del aparador y le llevé una al patrón.",
+        "Llegué al estudio a los cuatro minutos del apagón. Estaba sentado con el vaso en la mano, algo pálido.",
+        "Me dijo que le dolía el estómago pero que era el cansancio. Le dejé la vela y salí.»"
+      ]
+    },
+
+    "p_actas": {
+      "titulo": "Actas de las declaraciones", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "VALERIA QUESADA (esposa): Aurelio cerró el estudio con llave a las 19:25. Aperitivo en el living con Ignacio, Bermúdez y Lorca. Julieta bajó pasadas las 19:55. Cena 20:00, brindis 21:30. Aurelio se retiró 21:45. Lo encontró a las 23:10.",
+        "IGNACIO MONTENEGRO (hijo): Entró al estudio a las 22:00. Pidió USD 80.000. Su padre: «Aguantá hasta el lunes, que el lunes cambia todo». Salió a las 22:08. Mate con Hernán en la galería.",
+        "JULIETA MONTENEGRO (hija): Subió a su cuarto a las 19:30. Bajó a las 19:58. Brindis y cena. A las 22:15 estaba en el living. Sugiere que Ignacio, por sus deudas, es sospechoso.",
+        "DR. FERMÍN BERMÚDEZ (médico): En el estudio de 17:10 a 17:40, presión normal. Receta: 1 comprimido de digoxina 0,25 mg por noche desde el 1 de junio; tomó el del viernes 13 (el decimotercero). Certificó infarto a las 23:10.",
+        "HERNÁN SOTO (capataz): Entre el galpón y la galería. Ignacio llegó a las 22:10. Corte a las 22:15, luz a las 22:22.",
+        "ESTEBAN LORCA (inmobiliario): Llegó a las 19:05. Llamó a Aurelio al fijo del estudio a las 18:10, unos 20 minutos, por los lotes. Enfrente de Aurelio en la cena. Aurelio se retiró a las 21:45.",
+        "CAMILA RUIZ (ama de llaves): 17:30 llenó el decantador del estudio con whisky nuevo y lo dejó limpio. Sirvió la cena."
+      ]
+    },
+    "p_cartera_valeria": {
+      "titulo": "Contenido de la cartera de Valeria", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "(Registrada con su consentimiento.)",
+        "Pañuelo, llaves, un blíster de pastillas para dormir, un rouge.",
+        "Una tarjeta: «ESTUDIO BELTRÁN & ASOCIADOS · Derecho de Familia · Tel. 4793-5521». Al dorso, a lápiz: «Viernes 13, 11 hs.»"
+      ]
+    },
+
+    "p_diario_previo": {
+      "titulo": "Diario de Aurelio: entradas previas", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Miércoles 11: La lluvia no afloja. Valeria insiste en viajar a Mendoza. Ya veremos.",
+        "Jueves 12: Ignacio y sus cuentas. Julieta llamó para avisar que llega el viernes.",
+        "Viernes 13: Mañana viene Bermúdez con los resultados de los estudios. No tengo miedo. Tengo cosas por ordenar.",
+        "Sábado 14: (la última página está en clave, a continuación)"
+      ]
+    },
+    "p_diario_cifrado": {
+      "titulo": "Diario de Aurelio: última página (en clave)", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "ZHIHKV JHAVYJL KL QBUPV. SVYJH TL SSHTV H SHZ KPLJPVJOV.",
+        "SVZ SVALZ JHAVYJL XBPUJL F KPLJPZLPZ FH UV ZVU TPVZ.",
+        "OHF BUH LZJYPABYH JVU TP MPYTH KLS AYLZ KL THYGV. FV UV MPYTL UHKH.",
+        "LS SBULZ H SHZ UBLCL TL LZWLYH LS LZJYPIHUV WHYLKLZ.",
+        "ALZAHTLUAV UBLCV F KLUBUJPH. XBPLU SV OPGV ZHIYH XBL FV SV ZL.",
+        "SH JHQH ZL HIYL JVU SVZ UHJPTPLUAVZ KL TPZ OPQVZ. LS TLUVY WYPTLYV. KPH F TLZ."
+      ]
+    },
+    "p_marcador": {
+      "titulo": "Marcador de libro", "tipo": "descripcion", "imprimible": true,
+      "contenido": [
+        "Marcador de cuero hallado entre las páginas del diario, con una inscripción grabada: «AVE CAESAR · 7».",
+        "El libro del que sale: «Vidas Paralelas», de Plutarco."
+      ]
+    },
+    "p_diario_descifrado": {
+      "titulo": "Diario de Aurelio: última página (descifrada)", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "SÁBADO CATORCE DE JUNIO. LORCA ME LLAMÓ A LAS DIECIOCHO.",
+        "LOS LOTES CATORCE, QUINCE Y DIECISÉIS YA NO SON MÍOS.",
+        "HAY UNA ESCRITURA CON MI FIRMA DEL TRES DE MARZO. YO NO FIRMÉ NADA.",
+        "EL LUNES A LAS NUEVE ME ESPERA EL ESCRIBANO PAREDES.",
+        "TESTAMENTO NUEVO Y DENUNCIA. QUIEN LO HIZO SABRÁ QUE YO LO SÉ.",
+        "LA CAJA SE ABRE CON LOS NACIMIENTOS DE MIS HIJOS. EL MENOR PRIMERO. DÍA Y MES."
+      ]
+    },
+
+    "p_ficha_familiar": {
+      "titulo": "Ficha familiar (registro de la estancia)", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Aurelio Montenegro · nacido el 22/04/1951",
+        "Valeria Quesada · nacida el 09/02/1979 (segunda esposa)",
+        "Ignacio Aurelio Montenegro Ibarra · nacido el 03/09/1981",
+        "Julieta Aurora Montenegro Ibarra · nacida el 17/11/1986",
+        "(Ignacio y Julieta son hijos de la primera esposa, Elena Ibarra, fallecida.)"
+      ]
+    },
+    "p_caja": {
+      "titulo": "La caja fuerte", "tipo": "descripcion", "imprimible": false,
+      "contenido": [
+        "Caja fuerte empotrada detrás de un cuadro del estudio. Teclado numérico de 8 dígitos.",
+        "Fue cerrada y no tiene signos de haber sido forzada."
+      ]
+    },
+    "p_testamento_vigente": {
+      "titulo": "Testamento vigente", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Testamento otorgado por Aurelio Montenegro ante el escribano Paredes, hace seis años.",
+        "Reparto: Ignacio 40%, Julieta 40%, Valeria 20%."
+      ]
+    },
+    "p_borrador": {
+      "titulo": "Borrador manuscrito de un testamento nuevo", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Hoja manuscrita de Aurelio, sin firma ni fecha:",
+        "I ... 50%",
+        "V ... 30%",
+        "Fundación «Hogar del Campo» ... 20%",
+        "(Al margen: «A presentar el lunes ante Paredes».)"
+      ]
+    },
+    "p_escritura": {
+      "titulo": "Copia de una escritura de venta", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "ESCRITURA N.º 118 · 3 de marzo",
+        "Vendedor: Aurelio Montenegro. Comprador: CALANDRIA INVERSIONES S.R.L.",
+        "Inmuebles: lotes 14, 15 y 16 de la Estancia La Calandria.",
+        "Intervino la escribana María Paz Quiroga.",
+        "Al margen, con la letra de Aurelio y subrayado: «ESTA NO ES MI FIRMA»."
+      ]
+    },
+    "p_cita_escribano": {
+      "titulo": "Tarjeta de escribanía", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "ESCRIBANÍA PAREDES",
+        "Cita: lunes 16, 9:00 hs · Sr. A. Montenegro",
+        "Asunto: testamento y denuncia penal."
+      ]
+    },
+
+    "p_informe_forense": {
+      "titulo": "Informe forense preliminar", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Causa de muerte: paro cardíaco por intoxicación digitálica aguda.",
+        "Digoxinemia: 12,5 ng/ml (rango terapéutico: 0,5 a 2,0).",
+        "Hora estimada de muerte: entre 22:45 y 23:15.",
+        "Ingesta oral entre 1 y 3 horas antes de la muerte.",
+        "Contenido gástrico: whisky y restos de comprimidos triturados."
+      ]
+    },
+    "p_analisis": {
+      "titulo": "Análisis de bebidas y recipientes", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Decantador del estudio: whisky con residuos blancos de digoxina triturada.",
+        "Vaso del escritorio: restos del mismo whisky con digoxina.",
+        "Botella de reserva del mueble: limpia.",
+        "Copa de champán del brindis (guardada por Camila): limpia."
+      ]
+    },
+    "p_ticket_farmacia": {
+      "titulo": "Ticket de farmacia", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "FARMACIA DEL PLATA · 01/06",
+        "DIGOXINA 0,25 mg · 30 comprimidos",
+        "Receta: Dr. F. Bermúdez · Paciente: A. Montenegro",
+        "Posología: 1 comprimido por noche."
+      ]
+    },
+    "p_blister": {
+      "titulo": "Blíster hallado en el cajón del escritorio", "tipo": "descripcion", "imprimible": true,
+      "contenido": [
+        "Blíster de digoxina 0,25 mg. Quedan 3 comprimidos sin usar.",
+        "El cajón no estaba cerrado con llave."
+      ]
+    },
+
+    "p_huella": {
+      "titulo": "Molde de yeso de una huella", "tipo": "descripcion", "imprimible": true,
+      "contenido": [
+        "Bota de goma con dibujo en V, largo de la suela: 24,5 cm.",
+        "Hallada en el barro bajo la puerta-ventana del estudio, lado galería. Más huellas iguales dentro del estudio, junto a la puerta-ventana."
+      ]
+    },
+    "p_tabla_talles": {
+      "titulo": "Tabla de talles (largo de suela → talle)", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "23,5 cm → 35   ·   24,0 cm → 36   ·   24,5 cm → 37   ·   25,0 cm → 38",
+        "25,5 cm → 39   ·   26,0 cm → 40   ·   26,5 cm → 41   ·   27,0 cm → 42",
+        "27,5 cm → 43   ·   28,0 cm → 44"
+      ]
+    },
+    "p_botas": {
+      "titulo": "Botinero del hall: botas de goma", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Talles anotados por Camila con marcador:",
+        "Hernán Soto 44 · Ignacio 43 · Esteban Lorca 42 · Dr. Bermúdez 41",
+        "Valeria 39 · Camila 37 · Julieta 37",
+        "Del perchero: pilotos amarillos de lluvia de Valeria y de Julieta (los demás son de otros colores)."
+      ]
+    },
+    "p_agenda": {
+      "titulo": "Agenda de internos de la casa", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "201 Estudio · 205 Hall · 210 Cocina",
+        "215 Camila Ruiz (ama de llaves) · 220 Galpón (Hernán Soto)",
+        "230 Habitación principal"
+      ]
+    },
+    "p_decl_hernan2": {
+      "titulo": "Hernán Soto: declaración ampliada", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "A las 19:50, haciendo la ronda del combustible, vio desde el costado de la galería a una figura con piloto amarillo y capucha, de espaldas, frente a la puerta-ventana del estudio.",
+        "Creyó que era la señora Valeria que había salido a fumar. No quiso meterla en problemas."
+      ]
+    },
+    "p_decl_camila2": {
+      "titulo": "Camila Ruiz: declaración ampliada", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "18:30: vio a Julieta pegada a la puerta del estudio, en el pasillo de la biblioteca. Dijo que buscaba un libro.",
+        "19:45: serví canapés en el living a Aurelio, Valeria, Ignacio, el doctor y el señor Lorca. Julieta no estaba.",
+        "19:58: Julieta bajó con el pelo mojado.",
+        "20:10: colgué los pilotos amarillos. El de Valeria estaba seco; el de Julieta, empapado."
+      ]
+    },
+    "p_contestador": {
+      "titulo": "Mensaje del contestador del Estudio Beltrán", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "«Señora Quesada: le confirmamos que el convenio de separación está listo para firmar el lunes.»",
+        "Valeria había consultado a un abogado de familia por un divorcio, aunque en su declaración lo negó."
+      ]
+    },
+
+    "p_oferta": {
+      "titulo": "Oferta de Calandria Inversiones a Lorca", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "De: CALANDRIA INVERSIONES S.R.L. · Para: E. Lorca · 3 de junio",
+        "Asunto: Oferta de lotes 14, 15 y 16 de la Estancia La Calandria",
+        "Lote 14: 120 ha · Lote 15: 80 ha · Lote 16: 100 ha",
+        "Precio: USD 4.000 por hectárea. Seña: 30% a la firma del boleto.",
+        "Contacto: Tel. 4311-9087 · Tucumán 1425, 3.º B"
+      ]
+    },
+    "p_transferencia": {
+      "titulo": "Comprobante de transferencia de Lorca", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "10/06 · Transferencia USD 360.000",
+        "De: E. Lorca · A: CALANDRIA INVERSIONES S.R.L.",
+        "Concepto: seña lotes 14-16."
+      ]
+    },
+    "p_tarjetas": {
+      "titulo": "Tarjetas personales halladas en la casa", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Montenegro e Hijos S.A. · Ignacio Montenegro · Tel. 4322-5510",
+        "Dr. Fermín Bermúdez · Clínica del Plata · Tel. 4555-0188",
+        "Dra. Julieta A. Montenegro · Abogada · Tucumán 1425, 3.º B · Tel. 4311-9087",
+        "Esteban Lorca · Lorca Desarrollos · Tel. 4701-2290"
+      ]
+    },
+    "p_nota_bermudez": {
+      "titulo": "Informe médico confidencial", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Paciente: A. Montenegro · Médico: Dr. F. Bermúdez",
+        "Diagnóstico: adenocarcinoma de páncreas, estadio IV. Pronóstico estimado: tres meses.",
+        "Comunicado al paciente el sábado 14, a las 17:10, en el estudio."
+      ]
+    },
+    "p_registro_srl": {
+      "titulo": "Registro público: Calandria Inversiones S.R.L.", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "Socios: M. P. Quiroga (50%) · J. A. M. (50%)",
+        "Domicilio: Tucumán 1425, 3.º B",
+        "Constituida el 20 de febrero."
+      ]
+    },
+
+    "p_eventos": {
+      "titulo": "Hechos de la noche (sin hora)", "tipo": "documento", "imprimible": true,
+      "contenido": [
+        "N — Se corta la luz en toda la estancia.",
+        "S — Aurelio se retira del comedor y se sirve whisky del decantador.",
+        "R — Lorca llama por teléfono a Aurelio al estudio.",
+        "K — Camila llena el decantador del estudio con whisky nuevo.",
+        "L — Camila ve a Aurelio todavía con vida.",
+        "P — Una figura con piloto amarillo aparece frente a la puerta-ventana del estudio.",
+        "T — Aurelio sale del estudio y lo cierra con llave.",
+        "M — Julieta aparece pegada a la puerta del estudio, en el pasillo de la biblioteca."
+      ]
+    }
+  },
+
+  "solucion": {
+    "culpable": "julieta",
+    "motivo": "Julieta falsificó la firma de su padre para vender tres lotes a una sociedad propia, Calandria Inversiones. Aurelio lo descubrió y pensaba denunciarla y desheredarla el lunes.",
+    "metodo": "Mientras el estudio estaba cerrado con llave, entró por la puerta-ventana de la galería hacia las 19:50 y trituró comprimidos de digoxina de su padre en el decantador de whisky. Aurelio se sirvió esa noche y murió por la sobredosis.",
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál fue el motivo?",
+        "opciones": [
+          "Heredar antes la estancia",
+          "Pagar una deuda con una financiera",
+          "Impedir que su padre la denunciara y la desheredara por una escritura falsificada",
+          "Ocultar que había escondido un diagnóstico terminal"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "¿Cómo lo hizo?",
+        "opciones": [
+          "Cortó la luz y lo atacó en la oscuridad",
+          "Puso digoxina triturada en el decantador, entrando por la puerta-ventana mientras el estudio estaba cerrado",
+          "Envenenó el champán del brindis",
+          "Le inyectó digoxina durante la discusión en el estudio"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "¿Cuándo se colocó el veneno?",
+        "opciones": [
+          "Hacia las 17:30, cuando se llenó el decantador",
+          "Hacia las 19:50, mientras todos tomaban el aperitivo",
+          "Hacia las 22:00, durante la discusión con Ignacio",
+          "Hacia las 22:19, cuando Camila llevó la vela"
+        ],
+        "correcta": 1
+      }
+    ],
+    "explicacion": [
+      { "habla": "detective", "texto": "Todo empezó el sábado a las seis y diez. Esteban Lorca llamó a Aurelio para confirmar una compra y, sin saberlo, le contó que sus lotes ya habían sido vendidos con una escritura falsa." },
+      { "habla": "detective", "texto": "A las seis y media, Julieta estaba pegada a la puerta del estudio, escuchando. Supo que su padre iba a denunciarla y a cambiar el testamento el lunes. La sociedad compradora, Calandria Inversiones, era suya: el mismo teléfono, la misma dirección y las iniciales J.A.M." },
+      { "habla": "detective", "texto": "Aurelio cerró el estudio con llave a las siete y veinticinco. A las ocho menos diez, Julieta, con su piloto amarillo, entró por la puerta-ventana de la galería. La vio Hernán. Dejó una huella de talle treinta y siete. Trituró catorce comprimidos de digoxina, tres coma cinco miligramos en total, y los mezcló con el whisky del decantador." },
+      { "habla": "detective", "texto": "Mientras tanto, Camila servía canapés a cinco personas en el living. Julieta no estaba. Bajó a las ocho menos dos con el pelo mojado y el piloto empapado." },
+      { "habla": "detective", "texto": "Ignacio no es el asesino: estaba por ganar con el nuevo testamento. Valeria mintió sobre su divorcio, pero estaba en el living. El doctor Bermúdez ocultó el diagnóstico por secreto médico. Lorca solo fue otra víctima de la estafa. Julieta mató a su padre con una copa de whisky que él mismo se sirvió." }
+    ]
+  }
+}

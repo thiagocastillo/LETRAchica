@@ -1,0 +1,934 @@
+{
+  "id": "caso-003",
+  "titulo": "El violín que no estaba",
+  "tipo": "robo",
+  "dificultad": 3,
+  "duracion_min": 120,
+  "espera_ayuda_min": 8,
+  "personajes": {
+    "narrador": {
+      "nombre": "Narrador",
+      "voz": "narrador"
+    },
+    "detective": {
+      "nombre": "Inspector Ferrer",
+      "voz": "detective"
+    },
+    "ramiro": {
+      "nombre": "Ramiro Bellavista",
+      "rol": "Dueño y rematador",
+      "voz": "hombre_mayor",
+      "ficha": [
+        {
+          "desde": 1,
+          "texto": "63 años. Dueño de la Casa de Subastas Bellavista, fundada en 1893 por su bisabuelo."
+        },
+        {
+          "desde": 5,
+          "texto": "Subió el valor asegurado del violín hace dos meses, a pedido del seguro."
+        }
+      ]
+    },
+    "dolores": {
+      "nombre": "Dolores Cánepa",
+      "rol": "Jefa de seguridad",
+      "voz": "mujer_media",
+      "ficha": [
+        {
+          "desde": 1,
+          "texto": "41 años. Jefa de seguridad desde hace siete. Tiene llave maestra de todo el edificio."
+        },
+        {
+          "desde": 3,
+          "texto": "Administradora del sistema de cámaras, junto con el dueño."
+        }
+      ]
+    },
+    "gonzalo": {
+      "nombre": "Gonzalo Peña",
+      "rol": "Luthier y tasador",
+      "voz": "hombre_joven",
+      "ficha": [
+        {
+          "desde": 1,
+          "texto": "47 años. Restaura y tasa instrumentos para la casa. Tiene su taller en el segundo piso."
+        }
+      ]
+    },
+    "marcela": {
+      "nombre": "Marcela Ibarra",
+      "rol": "Perito del seguro",
+      "voz": "mujer_joven",
+      "ficha": [
+        {
+          "desde": 1,
+          "texto": "35 años. Perito de la aseguradora. Certificó el violín antes de la exhibición."
+        }
+      ]
+    },
+    "tomas": {
+      "nombre": "Tomás Villalba",
+      "rol": "Guardia nocturno",
+      "voz": "capataz",
+      "ficha": [
+        {
+          "desde": 1,
+          "texto": "52 años. Empieza su guardia a las 21:00 y hace rondas por el edificio."
+        }
+      ]
+    },
+    "duarte": {
+      "nombre": "Anselmo Duarte",
+      "rol": "Coleccionista",
+      "voz": "espana_hombre",
+      "ficha": [
+        {
+          "desde": 1,
+          "texto": "71 años. Coleccionista español, invitado de honor de la exhibición."
+        },
+        {
+          "desde": 2,
+          "texto": "Ofreció comprar el violín de forma privada, antes de la subasta."
+        }
+      ]
+    },
+    "lucia": {
+      "nombre": "Lucía Paz",
+      "rol": "Asistente y cajera",
+      "voz": "empleada",
+      "ficha": [
+        {
+          "desde": 1,
+          "texto": "27 años. Asistente administrativa. Atendió la caja de la exhibición."
+        }
+      ]
+    }
+  },
+  "intro": [
+    {
+      "habla": "narrador",
+      "texto": "San Telmo, viernes por la noche. La Casa de Subastas Bellavista abre sus puertas para una exhibición previa: «El Zorzal», un violín del siglo dieciocho, será el lote estrella de la subasta del martes."
+    },
+    {
+      "habla": "narrador",
+      "texto": "Doscientos invitados, un brindis, una vitrina con alarma y una bóveda con cerradura temporizada. A la mañana siguiente, el estuche está en su lugar, con el precinto intacto. Pero el violín que contiene no es el verdadero."
+    },
+    {
+      "habla": "detective",
+      "texto": "Soy el inspector Ferrer. Nadie forzó una puerta, ninguna alarma sonó y la bóveda no se abrió en toda la noche. Esto fue un cambio hecho desde adentro. Vamos a ordenar los horarios, escuchar a los siete involucrados y cruzar cada registro. Los códigos que ingresen son sus conclusiones; no hay atajos."
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "cap1",
+      "titulo": "La bóveda",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "Sábado por la mañana, Casa de Subastas Bellavista, en San Telmo. Anoche fue la exhibición previa de «El Zorzal», un violín del siglo dieciocho valuado en dos millones cuatrocientos mil dólares. La subasta es el martes."
+        },
+        {
+          "habla": "detective",
+          "texto": "A las ocho y tres abrieron la bóveda con el temporizador. El estuche estaba adentro, con el precinto intacto. Pero a las nueve, cuando el luthier lo abrió, el violín era una réplica. Nadie forzó nada. Alguien hizo un cambio."
+        },
+        {
+          "habla": "detective",
+          "texto": "Primero hay que fijar cuándo salió el violín de la vitrina y cuándo quedó encerrado. Todo lo que pasó en el medio es lo que importa."
+        }
+      ],
+      "pistas": [
+        "p_plano",
+        "p_hallazgo",
+        "p_registro_boveda",
+        "p_alarma_vitrina"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "numero",
+          "pregunta": "¿A qué hora salió el violín de la vitrina por última vez? (HHMM)",
+          "codigo": "2105",
+          "ayudas": [
+            "Miren el registro de la alarma de la vitrina.",
+            "Hay varias aperturas: busquen la última en la que dice que el violín fue retirado.",
+            "Fue a las 21:05."
+          ]
+        },
+        {
+          "id": "c2",
+          "tipo": "numero",
+          "pregunta": "¿Cuántos minutos pasaron entre que el violín salió de la vitrina y que se cerró la bóveda?",
+          "codigo": "40",
+          "ayudas": [
+            "Necesitan dos horas: la salida de la vitrina y el cierre de la bóveda.",
+            "Salió a las 21:05 y se cerró a las 21:45.",
+            "Entre las dos hay 40 minutos."
+          ]
+        },
+        {
+          "id": "c3",
+          "tipo": "numero",
+          "pregunta": "¿A qué hora se cerró la bóveda con la cerradura temporizada? (HHMM)",
+          "codigo": "2145",
+          "ayudas": [
+            "Miren el registro de la bóveda.",
+            "Busquen la línea que dice CIERRE.",
+            "Se cerró a las 21:45."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap2",
+      "titulo": "Las coartadas",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "Hablé con los siete. Todos dicen lo mismo en lo esencial: el violín salió de la vitrina, se precintó y se guardó. Veamos qué agrega cada uno."
+        },
+        {
+          "habla": "ramiro",
+          "texto": "Con Dolores sacamos el violín a las nueve y cinco. Ella se lo llevó a su oficina para pesarlo y precintarlo, como manda el protocolo. Yo volví a la sala porque tenía el brindis. A las nueve y treinta y cinco fuimos juntos a la bóveda y vi el precinto intacto. Cerré a las nueve y cuarenta y cinco."
+        },
+        {
+          "habla": "dolores",
+          "texto": "Lo pesé y lo precinté en mi oficina. No me llevó más de unos minutos. A las nueve y cuarto ya estaba otra vez en la recepción, atendiendo a los invitados que se iban. Después fui con don Ramiro a la bóveda."
+        },
+        {
+          "habla": "gonzalo",
+          "texto": "Soy luthier. Esta mañana abrí el estuche y vi enseguida que era una réplica. Mi copia de exhibición, la que hice para un museo, estaba en mi taller, bajo llave. Anoche estuve en la recepción y en el brindis, saludando clientes."
+        },
+        {
+          "habla": "marcela",
+          "texto": "Soy perito del seguro. A las cinco y media inspeccioné el violín con luz ultravioleta y lo pesé a las cinco y treinta y cinco. Era el auténtico, sin dudas. Después anduve por la sala; a las nueve y cuarto estaba en el patio atendiendo una llamada de trabajo."
+        },
+        {
+          "habla": "tomas",
+          "texto": "Mi guardia empieza a las nueve de la noche. A las nueve y cuarto estaba en el depósito, contando estantes. La bóveda la vi cerrar a las nueve y cuarenta y cinco, y desde ahí nadie se acercó."
+        },
+        {
+          "habla": "duarte",
+          "texto": "Anselmo Duarte, coleccionista. Tuve el violín en las manos a las siete y diez, un cuarto de hora, un privilegio. Es cierto que le ofrecí dos millones a Ramiro, pero me dijo que no. Me fui a las ocho y media a la ópera; la función empezaba a las ocho y media."
+        },
+        {
+          "habla": "lucia",
+          "texto": "Yo estuve toda la noche en la caja, vendiendo catálogos y entradas. No me moví de ahí. No vi nada."
+        }
+      ],
+      "pistas": [
+        "p_actas",
+        "p_oferta_duarte",
+        "p_teatro_entrada",
+        "p_teatro_cartelera"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "numero",
+          "pregunta": "Duarte dice que se fue a una función de ópera. La entrada indica cuándo empezó y la cartelera cuánto duraba. ¿A qué hora terminó la función? (HHMM)",
+          "codigo": "2320",
+          "ayudas": [
+            "La entrada dice cuándo empezó; la cartelera, cuánto dura.",
+            "Empezó a las 20:30.",
+            "Sumale 2 h 50 min."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap3",
+      "titulo": "La puerta de seguridad",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "Hay un dato que no se puede discutir: entre las nueve y doce y las nueve y treinta y dos, el grabador no tiene imágenes. Alguien lo borró a mano, y eso solo pueden hacerlo dos personas."
+        },
+        {
+          "habla": "detective",
+          "texto": "Revisen quién dice haber estado dónde a las nueve y cuarto y comparen con el registro de la puerta de la oficina de seguridad. Las tarjetas están numeradas: hay que cruzarlas con el directorio."
+        }
+      ],
+      "pistas": [
+        "p_dvr",
+        "p_fotos_brindis",
+        "p_ubic_declaraciones",
+        "p_puerta_registro",
+        "p_puerta_directorio"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "texto",
+          "pregunta": "Las declaraciones ubican a cada empleado a las 21:15. Por descarte, ¿en qué lugar estaba Dolores Cánepa? (una palabra)",
+          "codigo": "seguridad",
+          "ayudas": [
+            "Hagan una tabla: personas en filas, lugares en columnas, y tachen lo que cada declaración descarta.",
+            "Las declaraciones «no estaba en…» eliminan opciones; las de «más cerca de la entrada» ordenan a las personas.",
+            "Completen primero a las personas que quedan con una sola opción posible; la respuesta sale por descarte."
+          ]
+        },
+        {
+          "id": "c2",
+          "tipo": "texto",
+          "pregunta": "Crucen el registro con el directorio de tarjetas. ¿Quién figura con «ENTRA» a las 21:12 en la puerta de la oficina de seguridad? Escriban su apellido.",
+          "codigo": "canepa",
+          "ayudas": [
+            "Busquen en el registro la línea de las 21:12 y anoten el número de tarjeta.",
+            "La tarjeta es la 7068.",
+            "Ahora busquen ese número en el directorio de tarjetas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap4",
+      "titulo": "El peso del estuche",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "Si el violín que entró a la bóveda no era el original, el cambio no fue un robo en la bóveda: fue un reemplazo antes del cierre. Los dos pesajes lo van a confirmar."
+        },
+        {
+          "habla": "gonzalo",
+          "texto": "Ahora entiendo. La réplica es mía, la hice para un museo y la guardaba en mi taller. Pero mi taller estaba cerrado con llave. Quien la sacó tenía acceso a todo el edificio."
+        }
+      ],
+      "pistas": [
+        "p_peso_pesaje1",
+        "p_peso_pesaje2",
+        "p_informe_replica"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "numero",
+          "pregunta": "¿Cuántos gramos menos pesaba el violín (peso neto, sin el estuche) en el segundo pesaje que en el primero? Ingresen solo el número.",
+          "codigo": "145",
+          "ayudas": [
+            "El peso neto es el peso bruto menos la tara del estuche.",
+            "Primer pesaje: 2.055 g netos. Calculen el segundo.",
+            "El segundo pesaje da 1.910 g netos; resten."
+          ]
+        },
+        {
+          "id": "c2",
+          "tipo": "numero",
+          "pregunta": "El cambio de violín tuvo que hacerse dentro de un lapso. Usen el registro de la vitrina y el pesaje de la bóveda: ¿entre qué dos horas? Ingresen la hora inicial y la final (HHMM HHMM), pegadas (8 dígitos).",
+          "codigo": "21052145",
+          "ayudas": [
+            "El violín auténtico salió de la vitrina en un momento y el estuche pesó distinto al entrar a la bóveda.",
+            "El cambio ocurrió entre esos dos momentos.",
+            "Desde las 21:05 hasta las 21:45."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap5",
+      "titulo": "Plata y secretos",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "Todos esconden algo. Faltan fondos en la caja de la exhibición, y el dueño tiene una caja fuerte en su oficina con papeles que no quiso mostrar. Vamos por partes."
+        },
+        {
+          "habla": "detective",
+          "texto": "No todo lo que parece sospechoso tiene que ver con el violín. Separen lo que es un delito de lo que es el robo."
+        }
+      ],
+      "pistas": [
+        "p_arq_ventas",
+        "p_arq_retiro",
+        "p_arq_acta",
+        "p_nota_ramiro",
+        "p_caja_ficha",
+        "p_caja_caja"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "numero",
+          "pregunta": "¿Cuánto dinero falta en la caja? Ingresen el monto en pesos, sin puntos ni signos.",
+          "codigo": "33000",
+          "ayudas": [
+            "Los tickets ANULADOS no cuentan como ventas.",
+            "Esperado = fondo + ventas válidas − retiro autorizado.",
+            "Resten lo que se halló al esperado: esa diferencia es lo que falta."
+          ],
+          "revela": {
+            "pistas": [
+              "p_decl_lucia2"
+            ],
+            "guion": [
+              {
+                "habla": "lucia",
+                "texto": "Está bien. Saqué $ 33.000 de la caja. Mi mamá necesita un tratamiento y no me alcanzaba. Por eso dije que no me había movido. Pero a las nueve y dieciocho fui a la oficina de seguridad a dejar la bolsa de efectivo. Dolores estaba sola. Y arriba del escritorio había dos estuches iguales. Pensé que eran el de exhibición y el vacío de siempre. Me dio miedo decirlo."
+              }
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "tipo": "numero",
+          "pregunta": "Abran la caja fuerte. Ingresen los 8 dígitos de la combinación. (La nota de la agenda de Ramiro explica la regla.)",
+          "codigo": "16050201",
+          "ayudas": [
+            "Busquen en las notas de la víctima qué fechas hay que usar y en qué orden.",
+            "La regla es: «el menor primero, día y mes». Fíjense en el AÑO de nacimiento para saber quién es mayor o menor.",
+            "Armen cada bloque con la regla de formato (día y mes, o mes y día, con dos cifras) y únanlos en orden."
+          ],
+          "revela": {
+            "pistas": [
+              "p_poliza",
+              "p_carta_haller"
+            ],
+            "guion": [
+              {
+                "habla": "detective",
+                "texto": "La caja se abrió. Hay una póliza actualizada y una carta de un tal Haller que quería comprar el violín por fuera de la subasta. Ramiro rechazó la oferta. Y la póliza la subió la aseguradora, no él. Tengan eso en cuenta antes de acusarlo."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cap6",
+      "titulo": "El comprador",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "En el forro del estuche de la réplica apareció una nota en clave. Quien la escribió era cuidadoso: usó un cifrado clásico, y dejó el sello del taller del estuche con un número."
+        },
+        {
+          "habla": "detective",
+          "texto": "También encontramos en la papelera de la oficina de seguridad un volante de una casa de antigüedades. Hay un teléfono. Comparen con las tarjetas del personal."
+        }
+      ],
+      "pistas": [
+        "p_cesar_cifrado",
+        "p_cesar_marcador",
+        "p_haller_oferta",
+        "p_haller_tarjetas",
+        "p_puerta_taller"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "texto",
+          "pregunta": "Descifren la nota que apareció en el forro del estuche. ¿Dentro de qué estuche de instrumento está escondido el violín? (una palabra)",
+          "codigo": "violonchelo",
+          "ayudas": [
+            "Piensen en un método de cifrado clásico asociado a un emperador romano.",
+            "Es un cifrado César: cada letra se corrió siempre la misma cantidad de lugares.",
+            "La inscripción dice 10: para leerlo, retrocedan 10 letras (la K pasa a ser la A)."
+          ],
+          "revela": {
+            "pistas": [
+              "p_cesar_descifrado"
+            ],
+            "guion": [
+              {
+                "habla": "detective",
+                "texto": "El violín está escondido en el taller del segundo piso, dentro de un estuche de violonchelo. El comprador es Haller, y la entrega es el lunes. Todavía estamos a tiempo de recuperarlo."
+              }
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "tipo": "numero",
+          "pregunta": "Un número de teléfono figura en la oferta y también en la tarjeta de una persona. Ingresen los 8 dígitos, sin guion.",
+          "codigo": "43434444",
+          "ayudas": [
+            "Miren el contacto de la oferta y compárenlo con cada tarjeta.",
+            "Varios números son parecidos: comparen los 8 dígitos completos, no solo el comienzo.",
+            "Termina en 4444."
+          ],
+          "revela": {
+            "pistas": [
+              "p_llaves_taller",
+              "p_deudas_dolores"
+            ],
+            "guion": [
+              {
+                "habla": "detective",
+                "texto": "Ese teléfono es el celular personal de la jefa de seguridad. En su escritorio había una intimación de pago por ciento ochenta mil dólares. Y la llave maestra del taller está en su oficina."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cap7",
+      "titulo": "La reconstrucción",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "Última prueba antes de acusar: reconstruyan la noche entera. Cada hecho tiene una letra y una hora escondida en alguna pista. Si lo ordenan bien, van a ver quién se movió y cuándo."
+        }
+      ],
+      "pistas": [
+        "p_cron_eventos"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "texto",
+          "pregunta": "Ordenen los 8 hechos cronológicamente, del primero al último, y escriban las letras seguidas.",
+          "codigo": "kmfpjzdc",
+          "ayudas": [
+            "Cada hecho tiene una hora en alguna pista o declaración. Armen una lista con esas horas.",
+            "El primero cronológicamente es «Marcela pesa el estuche con el violín auténtico en la sala de tasación.».",
+            "Las dos primeras letras son KM."
+          ]
+        }
+      ]
+    }
+  ],
+  "secretos": [
+    {
+      "id": "s1",
+      "codigo": "1893",
+      "desde": 3,
+      "titulo": "Auditoría del grabador (se abre con el año de fundación de la casa)",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "El archivo de auditoría del grabador estaba protegido con una clave: el año en que se fundó la casa. Ahí figura quién inició el borrado."
+        }
+      ],
+      "pistas": [
+        "p_auditoria_dvr"
+      ]
+    }
+  ],
+  "pistas": {
+    "p_plano": {
+      "titulo": "Plano de la Casa de Subastas Bellavista",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "CASA DE SUBASTAS BELLAVISTA · desde 1893 · San Telmo",
+        "Planta baja: Recepción · Sala principal (vitrina del violín) · Caja · Patio · Depósito · Oficina de seguridad · Bóveda",
+        "Segundo piso: Taller del luthier (puerta con tarjeta; llave maestra en Seguridad).",
+        "Recorrido interno (desde la entrada): recepción → sala principal → caja → patio → depósito → oficina de seguridad.",
+        "Bóveda: cerradura temporizada. Una vez cerrada, no se abre hasta la hora programada."
+      ]
+    },
+    "p_hallazgo": {
+      "titulo": "Acta del hallazgo",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Sábado 08:03: la bóveda se abre por la cerradura temporizada. El estuche del violín «El Zorzal» está en su lugar, con el precinto N.º 0417 intacto.",
+        "Sábado 09:00: el luthier Gonzalo Peña abre el estuche y declara que el instrumento es una réplica. El original, valuado en USD 2.400.000, no está."
+      ]
+    },
+    "p_registro_boveda": {
+      "titulo": "Registro de la bóveda",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Viernes 21:35  Apertura con llave y clave (Bellavista) para guardar el estuche precintado.",
+        "Viernes 21:45  CIERRE. Cerradura temporizada programada hasta las 08:00 del sábado.",
+        "Sábado 08:03  APERTURA por el temporizador. Usuario: Bellavista.",
+        "No hay otros accesos registrados."
+      ]
+    },
+    "p_alarma_vitrina": {
+      "titulo": "Registro de la alarma de la vitrina",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "17:28  Desarmada · usuario Ibarra (inspección del seguro)",
+        "17:50  Armada",
+        "19:10  Desarmada · usuario Bellavista (visita privada)",
+        "19:25  Armada",
+        "21:05  Desarmada · usuario Bellavista. Violín retirado de la vitrina.",
+        "La vitrina no volvió a armarse esa noche."
+      ]
+    },
+    "p_actas": {
+      "titulo": "Actas de las declaraciones",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "RAMIRO BELLAVISTA: sacó el violín de la vitrina a las 21:05 con Dolores. Ella lo pesó y precintó en su oficina. Él volvió a la sala principal al brindis. A las 21:35 fueron juntos a la bóveda. Cierre a las 21:45.",
+        "DOLORES CÁNEPA: llevó el estuche a su oficina a las 21:05, lo pesó y lo precintó. A las 21:15 estaba de vuelta en la recepción atendiendo invitados. A las 21:35 fue con Ramiro a la bóveda.",
+        "GONZALO PEÑA: examinó el violín por la mañana. Su copia de exhibición estaba en su taller, bajo llave. Anoche estuvo en la recepción y en el brindis.",
+        "MARCELA IBARRA: inspeccionó el violín a las 17:30 con luz UV; lo pesó a las 17:35 y firmó. A las 21:15 estaba en el patio atendiendo una llamada de trabajo.",
+        "TOMÁS VILLALBA: guardia desde las 21:00. A las 21:15 estaba en el depósito contando estantes. Vio cerrar la bóveda a las 21:45.",
+        "ANSELMO DUARTE: vio el violín en mano a las 19:10. Se fue a las 20:30 al teatro; la función empezaba a las 20:30.",
+        "LUCÍA PAZ: dice que estuvo toda la noche en la caja, sin moverse."
+      ]
+    },
+    "p_oferta_duarte": {
+      "titulo": "Carta de Anselmo Duarte a Ramiro Bellavista",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "«Estimado Ramiro: le ofrezco USD 2.000.000 por El Zorzal, hoy mismo y sin subasta. No pienso volver a España sin ese violín.»",
+        "(Ramiro rechazó la oferta por escrito.)"
+      ]
+    },
+    "p_fotos_brindis": {
+      "titulo": "Fotografías del brindis (con fecha y hora)",
+      "tipo": "descripcion",
+      "imprimible": true,
+      "contenido": [
+        "21:14  Ramiro Bellavista levanta una copa rodeado de doce invitados, en la sala principal.",
+        "21:20  Ramiro Bellavista firma catálogos en la sala principal.",
+        "21:28  Ramiro Bellavista posa con el rematador invitado, en la sala principal."
+      ]
+    },
+    "p_dvr": {
+      "titulo": "Informe del sistema de cámaras",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "El grabador no tiene imágenes de las cámaras 2, 3 y 5 entre las 21:12 y las 21:32 del viernes.",
+        "No fue un corte de energía: el tramo fue borrado manualmente.",
+        "Solo dos usuarios tienen permiso para borrar: el dueño y la jefa de seguridad."
+      ]
+    },
+    "p_auditoria_dvr": {
+      "titulo": "Auditoría del grabador (archivo protegido)",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "21:12  BORRADO MANUAL iniciado · usuario: DCANEPA (administrador)",
+        "21:32  Borrado terminado · usuario: DCANEPA"
+      ]
+    },
+    "p_informe_replica": {
+      "titulo": "Informe del luthier sobre la réplica",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Gonzalo Peña: «Es una réplica de buena factura. El barniz es moderno y por dentro tiene una marca mía: GP-07. Es la copia de exhibición que hice para un museo y guardaba en mi taller.»",
+        "«No sé cómo llegó al estuche. Mi taller estaba cerrado con llave.»"
+      ]
+    },
+    "p_nota_ramiro": {
+      "titulo": "Nota en la agenda de Ramiro",
+      "tipo": "descripcion",
+      "imprimible": true,
+      "contenido": [
+        "Escrito a mano en la agenda del dueño: «La caja se abre con los nacimientos de mis nietos: el menor primero, día y mes. (clave de mi caja)». La caja está en su oficina, detrás de un cuadro."
+      ]
+    },
+    "p_poliza": {
+      "titulo": "Póliza de seguro actualizada",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Hace dos meses el valor asegurado de El Zorzal pasó de USD 1.200.000 a USD 2.400.000.",
+        "Motivo: nueva tasación pedida por la aseguradora. El cambio lo exigió la aseguradora, no Ramiro."
+      ]
+    },
+    "p_carta_haller": {
+      "titulo": "Carta de Haller Antigüedades a Ramiro",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "«Estimado señor Bellavista: represento a un cliente que pagaría una suma considerable por El Zorzal, sin pasar por la subasta. Quedo a su disposición. J. Haller.»",
+        "Al pie, escrito por Ramiro: «No. El violín se subasta.»"
+      ]
+    },
+    "p_decl_lucia2": {
+      "titulo": "Lucía Paz: declaración ampliada",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Admite que retiró $ 33.000 de la caja para pagar el tratamiento de su madre y que por eso mintió sobre sus movimientos.",
+        "A las 21:18 entró a la oficina de seguridad a dejar una bolsa de efectivo. Dolores estaba sola con el estuche del violín. Sobre el escritorio había dos estuches iguales."
+      ]
+    },
+    "p_puerta_taller": {
+      "titulo": "Registro de la puerta del taller (segundo piso)",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "21:26  ENTRA · tarjeta 7068",
+        "21:29  SALE · tarjeta 7068",
+        "No hay más movimientos en el taller entre las 19:00 y las 23:00."
+      ]
+    },
+    "p_llaves_taller": {
+      "titulo": "Llaves y tarjetas del taller",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Gonzalo Peña tiene una llave. La otra es la llave maestra del edificio, guardada en la oficina de seguridad.",
+        "El taller está dentro del recorrido de la jefa de seguridad: ella tiene acceso a todas las puertas."
+      ]
+    },
+    "p_deudas_dolores": {
+      "titulo": "Intimación de pago",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Financiera del Sur S.A. intima a D. Cánepa al pago de USD 180.000 antes del 30 de junio, bajo apercibimiento de embargo.",
+        "Hallada en el cajón del escritorio de la oficina de seguridad."
+      ]
+    },
+    "p_teatro_entrada": {
+      "titulo": "Entrada",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "La función de ópera de Anselmo Duarte: comienzo 20:30 hs."
+      ]
+    },
+    "p_teatro_cartelera": {
+      "titulo": "Cartelera",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Duración: 2 h 50 min."
+      ]
+    },
+    "p_ubic_declaraciones": {
+      "titulo": "Declaraciones: ¿quién estaba dónde a las 21:15?",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Todas las declaraciones se refieren a las 21:15 del viernes, cuando se borraron las cámaras.",
+        "Orden de los lugares, desde la entrada: en la recepción → en la sala principal → en la caja → en el patio → en el depósito → en la oficina de seguridad.",
+        "Ramiro Bellavista: «Lucía Paz estaba justo en el lugar de al lado del mío.»",
+        "Gonzalo Peña: «Yo estaba más cerca de la entrada que Ramiro Bellavista.»",
+        "Marcela Ibarra: «Tomás Villalba estaba justo en el lugar de al lado del mío.»",
+        "Lucía Paz: «Marcela Ibarra estaba justo en el lugar de al lado del mío.»",
+        "Marcela Ibarra: «Yo estaba más cerca de la entrada que Dolores Cánepa.»"
+      ]
+    },
+    "p_puerta_registro": {
+      "titulo": "Registro de la puerta de la oficina de seguridad",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "18:57  SALE · tarjeta 4714",
+        "19:17  SALE · tarjeta 7150",
+        "20:27  ENTRA · tarjeta 7150",
+        "21:12  ENTRA · tarjeta 7068",
+        "21:18  ENTRA · tarjeta 1717",
+        "21:20  SALE · tarjeta 1717",
+        "21:32  SALE · tarjeta 7068"
+      ]
+    },
+    "p_puerta_directorio": {
+      "titulo": "Directorio de tarjetas de acceso",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Tarjeta 1717 · Lucía Paz",
+        "Tarjeta 3069 · Marcela Ibarra",
+        "Tarjeta 4164 · Tomás Villalba",
+        "Tarjeta 4714 · Ramiro Bellavista",
+        "Tarjeta 7068 · Dolores Cánepa",
+        "Tarjeta 7150 · Gonzalo Peña"
+      ]
+    },
+    "p_peso_pesaje1": {
+      "titulo": "Comprobante de pesaje · la sala de tasación (Marcela Ibarra, perito del seguro)",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "17:35: estuche con violín. Peso bruto: 3.285 g.",
+        "Tara (estuche vacío): 1.230 g."
+      ]
+    },
+    "p_peso_pesaje2": {
+      "titulo": "Comprobante de pesaje · la balanza automática de la bóveda",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "21:45: estuche con violín. Peso bruto: 3.140 g.",
+        "Tara (estuche vacío): 1.230 g."
+      ]
+    },
+    "p_arq_ventas": {
+      "titulo": "Planilla de ventas de la casa de subastas (venta de catálogos y entradas)",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Fondo de caja al abrir: $ 15.000",
+        "Ticket 01: $ 9.000",
+        "Ticket 02: $ 10.000",
+        "Ticket 03: $ 9.500   ANULADO",
+        "Ticket 04: $ 10.500   ANULADO",
+        "Ticket 05: $ 3.500",
+        "Ticket 06: $ 15.500"
+      ]
+    },
+    "p_arq_retiro": {
+      "titulo": "Retiro autorizado",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Retiro parcial a depósito, firmado por el encargado: $ 11.000."
+      ]
+    },
+    "p_arq_acta": {
+      "titulo": "Acta de arqueo",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Efectivo hallado en la caja al cerrar: $ 9.000."
+      ]
+    },
+    "p_caja_ficha": {
+      "titulo": "Ficha familiar de Ramiro (nietos)",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Matías · nacido/a el 16/05/1993",
+        "Sofía · nacido/a el 02/01/1977",
+        "Irma Lanús · nacido/a el 22/10/1965"
+      ]
+    },
+    "p_caja_caja": {
+      "titulo": "La caja fuerte de la oficina del dueño",
+      "tipo": "descripcion",
+      "imprimible": false,
+      "contenido": [
+        "Caja fuerte con teclado numérico de 8 dígitos. No tiene signos de haber sido forzada."
+      ]
+    },
+    "p_cesar_cifrado": {
+      "titulo": "Nota en clave hallada en el forro del estuche",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "OV MYWZBKNYB OC RKVVOB. OXDBOQK OV VEXOC OX WYXDOFSNOY. OV",
+        "JYBJKV OCDK QEKBNKNY OX OV DKVVOB, NOXDBY NOV OCDEMRO NO",
+        "FSYVYXMROVY. XY VY DYAEOC RKCDK OV VEXOC."
+      ]
+    },
+    "p_cesar_marcador": {
+      "titulo": "Sello del taller del estuche",
+      "tipo": "descripcion",
+      "imprimible": true,
+      "contenido": [
+        "Sello grabado en la tapa del estuche: «AVE CAESAR · 10»."
+      ]
+    },
+    "p_cesar_descifrado": {
+      "titulo": "Nota del forro del estuche (descifrada)",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "EL COMPRADOR ES HALLER. ENTREGA EL LUNES EN MONTEVIDEO. EL ZORZAL ESTA GUARDADO EN EL TALLER, DENTRO DEL ESTUCHE DE VIOLONCHELO. NO LO TOQUES HASTA EL LUNES."
+      ]
+    },
+    "p_haller_oferta": {
+      "titulo": "Volante de Haller Antigüedades hallado en la papelera",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "De: Haller Antigüedades",
+        "Contacto: Tel. 4343-4444"
+      ]
+    },
+    "p_haller_tarjetas": {
+      "titulo": "Tarjetas personales (celulares) del personal e invitados",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Gonzalo Peña · Tel. 4343-6521",
+        "Dolores Cánepa · Tel. 4343-4444",
+        "Tomás Villalba · Tel. 4343-1995",
+        "Anselmo Duarte · Tel. 4677-4444",
+        "Ramiro Bellavista · Tel. 4343-4270",
+        "Lucía Paz · Tel. 4093-4444",
+        "Marcela Ibarra · Tel. 4089-4444"
+      ]
+    },
+    "p_cron_eventos": {
+      "titulo": "Hechos (sin hora)",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "C — La bóveda se cierra con la cerradura temporizada.",
+        "Z — Dolores entra al taller del segundo piso.",
+        "D — Termina el tramo borrado de las cámaras.",
+        "F — El violín sale de la vitrina.",
+        "J — Lucía entra a la oficina de seguridad a dejar una bolsa de efectivo.",
+        "P — Dolores entra a la oficina de seguridad con el estuche.",
+        "K — Marcela pesa el estuche con el violín auténtico en la sala de tasación.",
+        "M — Se abre la vitrina para la visita privada de Anselmo Duarte."
+      ]
+    }
+  },
+  "solucion": {
+    "culpable": "dolores",
+    "motivo": "Dolores Cánepa debía USD 180.000 y vendió el violín a un comprador privado, Haller, a cambio de dinero para saldar la deuda.",
+    "metodo": "Cambió el violín por la réplica del taller de Gonzalo en su oficina, mientras borraba las cámaras (de 21:12 a 21:32), precintó el estuche y escondió el original en el taller, dentro de un estuche de violonchelo.",
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál fue el motivo?",
+        "opciones": [
+          "Cobrar el seguro de la casa de subastas",
+          "Pagar una deuda personal vendiendo el violín a un comprador privado",
+          "Impedir que se subastara un violín que creía falso",
+          "Vengarse del dueño por un despido"
+        ],
+        "correcta": 1
+      },
+      {
+        "pregunta": "¿Cómo lo hizo?",
+        "opciones": [
+          "Forzó la bóveda durante la noche",
+          "Sacó el violín de la vitrina frente a todos los invitados",
+          "Cambió el violín por una réplica en su oficina, con las cámaras borradas, y precintó el estuche",
+          "Entró a la bóveda con una copia de la llave"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "¿Cuándo se hizo el cambio?",
+        "opciones": [
+          "Entre las 17:35 y las 19:10",
+          "Entre las 19:25 y las 21:05",
+          "Entre las 21:12 y las 21:32",
+          "Entre las 21:45 y las 08:03"
+        ],
+        "correcta": 2
+      },
+      {
+        "pregunta": "¿Dónde está ahora el violín original?",
+        "opciones": [
+          "En la bóveda, detrás de la réplica",
+          "En la casa de Ramiro Bellavista",
+          "En el auto de Marcela Ibarra",
+          "En el taller, dentro de un estuche de violonchelo"
+        ],
+        "correcta": 3
+      }
+    ],
+    "explicacion": [
+      {
+        "habla": "detective",
+        "texto": "Todo ocurrió en veinte minutos. A las nueve y cinco, Ramiro y Dolores sacaron el violín de la vitrina. Ramiro volvió al brindis y confió en su jefa de seguridad. A las nueve y doce, Dolores entró sola a su oficina con el estuche. Ese mismo minuto empezó el borrado de las cámaras, hecho con su usuario de administradora."
+      },
+      {
+        "habla": "detective",
+        "texto": "Ahí cambió el violín auténtico por la réplica que Gonzalo había hecho para un museo, y que ella había retirado del taller de Gonzalo con la llave maestra. A las nueve y dieciocho, Lucía entró a dejar una bolsa y vio dos estuches iguales sobre el escritorio. No dijo nada porque ella misma estaba robando de la caja."
+      },
+      {
+        "habla": "detective",
+        "texto": "A las nueve y veintiséis, Dolores subió al taller con el original, lo escondió en un estuche de violonchelo y bajó. A las nueve y treinta y cinco guió a Ramiro a la bóveda con el estuche de la réplica, precintado con el N.º 0417. La balanza de la bóveda marcó 145 gramos menos que el pesaje de Marcela, pero nadie comparó los dos comprobantes."
+      },
+      {
+        "habla": "detective",
+        "texto": "Ramiro tenía el seguro subido, pero lo exigió la aseguradora, y estaba rodeado de invitados en las fotos del brindis. Duarte quería el violín, pero estaba en la ópera. Gonzalo hizo la réplica, pero la llave maestra no era suya. Marcela y Tomás estaban en otro lugar. Lucía robó, pero solo dinero."
+      },
+      {
+        "habla": "detective",
+        "texto": "El comprador, Haller, usaba el teléfono de Dolores. Ella debía ciento ochenta mil dólares. El violín está en el taller. Todavía estamos a tiempo."
+      }
+    ]
+  }
+}

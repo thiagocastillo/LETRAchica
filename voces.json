@@ -1,0 +1,78 @@
+{
+  "motor": "edge-tts",
+  "nota": "Voces gratuitas de Edge TTS. Con rate y pitch se obtienen variaciones de una misma voz.",
+  "voces": {
+    "narrador": {
+      "voz": "es-AR-TomasNeural",
+      "rate": "-5%",
+      "pitch": "-4Hz",
+      "descripcion": "Grave y pausado, rioplatense"
+    },
+    "detective": {
+      "voz": "es-UY-MateoNeural",
+      "rate": "+0%",
+      "pitch": "-2Hz",
+      "descripcion": "Serio y directo, uruguayo"
+    },
+    "mujer_joven": {
+      "voz": "es-AR-ElenaNeural",
+      "rate": "+5%",
+      "pitch": "+0Hz",
+      "descripcion": "Clara y ágil, rioplatense"
+    },
+    "mujer_mayor": {
+      "voz": "es-UY-ValentinaNeural",
+      "rate": "-8%",
+      "pitch": "-3Hz",
+      "descripcion": "Calma y firme, uruguaya"
+    },
+    "hombre_joven": {
+      "voz": "es-AR-TomasNeural",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "descripcion": "Nervioso y rápido"
+    },
+    "hombre_mayor": {
+      "voz": "es-UY-MateoNeural",
+      "rate": "-10%",
+      "pitch": "-6Hz",
+      "descripcion": "Lento y áspero"
+    },
+    "espana_mujer": {
+      "voz": "es-ES-ElviraNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "descripcion": "Española, para personajes de España"
+    },
+    "espana_hombre": {
+      "voz": "es-ES-AlvaroNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "descripcion": "Español, para personajes de España"
+    },
+    "mujer_media": {
+      "voz": "es-AR-ElenaNeural",
+      "rate": "-4%",
+      "pitch": "-3Hz",
+      "descripcion": "Elegante y contenida"
+    },
+    "empleada": {
+      "voz": "es-UY-ValentinaNeural",
+      "rate": "+6%",
+      "pitch": "+2Hz",
+      "descripcion": "Cálida y algo tímida"
+    },
+    "capataz": {
+      "voz": "es-UY-MateoNeural",
+      "rate": "-4%",
+      "pitch": "-9Hz",
+      "descripcion": "Rústico y parco"
+    },
+    "aurelio": {
+      "voz": "es-AR-TomasNeural",
+      "rate": "-12%",
+      "pitch": "-10Hz",
+      "descripcion": "Anciano, voz cansada"
+    }
+  }
+}

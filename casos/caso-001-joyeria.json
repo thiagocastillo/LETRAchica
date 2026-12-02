@@ -1,0 +1,288 @@
+{
+  "id": "caso-001",
+  "titulo": "El collar de la Joyería Lombardi",
+  "tipo": "robo",
+  "dificultad": 1,
+  "duracion_min": 40,
+  "personajes": {
+    "narrador": {
+      "nombre": "Narrador",
+      "voz": "narrador"
+    },
+    "detective": {
+      "nombre": "Inspector Ferrer",
+      "voz": "detective"
+    },
+    "marta": {
+      "nombre": "Marta Lombardi",
+      "rol": "Dueña de la joyería",
+      "voz": "mujer_mayor"
+    },
+    "ernesto": {
+      "nombre": "Ernesto Paz",
+      "rol": "Socio de Marta",
+      "voz": "hombre_mayor"
+    },
+    "carla": {
+      "nombre": "Carla Ibáñez",
+      "rol": "Vendedora",
+      "voz": "mujer_joven"
+    },
+    "ramon": {
+      "nombre": "Ramón Quiroga",
+      "rol": "Guardia nocturno",
+      "voz": "hombre_joven"
+    },
+    "dolores": {
+      "nombre": "Dolores Aranda",
+      "rol": "Coleccionista de Madrid",
+      "voz": "espana_mujer"
+    }
+  },
+  "intro": [
+    {
+      "habla": "narrador",
+      "texto": "Buenos Aires, martes por la mañana. Llueve sobre la calle Defensa y en la Joyería Lombardi hay dos patrulleros en la puerta."
+    },
+    {
+      "habla": "narrador",
+      "texto": "Durante la noche desapareció La Lágrima, un collar de esmeraldas valuado en medio millón de dólares. La vidriera está intacta. La puerta no fue forzada. La alarma no sonó."
+    },
+    {
+      "habla": "detective",
+      "texto": "Soy el inspector Ferrer. Alguien entró sin romper nada y se fue con el collar. Necesito que revisen cada detalle conmigo. Empecemos por lo que tenemos."
+    }
+  ],
+  "capitulos": [
+    {
+      "id": "cap1",
+      "titulo": "La escena",
+      "guion": [
+        {
+          "habla": "narrador",
+          "texto": "El local huele a humedad y a perfume caro. Sobre el mostrador quedó la vitrina abierta, con el terciopelo vacío donde descansaba el collar."
+        },
+        {
+          "habla": "marta",
+          "texto": "Cerré yo misma a las ocho. Dejé la alarma puesta y me fui a casa. A las siete de la mañana llegó Carla y encontró todo así."
+        },
+        {
+          "habla": "detective",
+          "texto": "Si la alarma estaba puesta, alguien la desarmó con un código. Veamos el registro del sistema."
+        }
+      ],
+      "pistas": [
+        "p_registro_alarma",
+        "p_nota_guardia"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "numero",
+          "pregunta": "¿A qué hora se desarmó la alarma? Ingresen la hora en formato HHMM, sin los dos puntos.",
+          "codigo": "2312",
+          "ayudas": [
+            "Miren el registro de la alarma con atención.",
+            "El registro muestra dos eventos: uno de activación y otro de desactivación.",
+            "El código es la hora del evento DESARMADA, sin los dos puntos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap2",
+      "titulo": "Las coartadas",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "A las 23:12 alguien desarmó la alarma con el usuario Socio. Solo dos personas tienen ese usuario. Hablemos con ellas."
+        },
+        {
+          "habla": "marta",
+          "texto": "Yo estuve en casa toda la noche. Mi hija puede confirmarlo, hablamos por teléfono hasta pasada la medianoche."
+        },
+        {
+          "habla": "ernesto",
+          "texto": "Yo fui al cine. Vi la función de las ocho de la noche. Tengo la entrada, mírela. Después me fui derecho a dormir."
+        },
+        {
+          "habla": "ramon",
+          "texto": "Salí a fumar al patio de atrás a las once, un ratito nomás. Al volver, a las once y veinte, vi por la ventana a una señora con un paraguas rojo mirando la vidriera."
+        },
+        {
+          "habla": "dolores",
+          "texto": "Ay, pero qué disgusto. Yo pasé por la tarde a ver el collar, soy coleccionista. A la noche estaba en mi hotel, claro."
+        }
+      ],
+      "pistas": [
+        "p_entrada_cine",
+        "p_cartelera_cine",
+        "p_llamada_marta"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "numero",
+          "pregunta": "La entrada del cine tiene una hora de comienzo y la película una duración. ¿A qué hora terminó la función? Ingresen HHMM.",
+          "codigo": "2205",
+          "ayudas": [
+            "Comparen la hora de la entrada con la duración de la película.",
+            "La entrada dice a qué hora empezó. La cartelera indica cuánto dura la película.",
+            "20:00 más 2 horas y 5 minutos. El código es 2205."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap3",
+      "titulo": "El hilo suelto",
+      "guion": [
+        {
+          "habla": "detective",
+          "texto": "La función terminó a las 22:05. Tenía más de una hora para llegar a la joyería antes de desarmar la alarma. Pero no alcanza con una coartada falsa. Necesito una prueba de que estuvo adentro."
+        },
+        {
+          "habla": "carla",
+          "texto": "Yo encontré esto atrás de la vitrina cuando llegué, pero pensé que era basura."
+        },
+        {
+          "habla": "narrador",
+          "texto": "Se trataba de un recibo de tintorería con un nombre y una fecha escritos a mano."
+        }
+      ],
+      "pistas": [
+        "p_recibo_tintoreria",
+        "p_foto_vitrina"
+      ],
+      "candados": [
+        {
+          "id": "c1",
+          "tipo": "palabra",
+          "pregunta": "El recibo tiene un nombre de cliente. ¿Quién lo dejó? Escriban el apellido.",
+          "codigo": "paz",
+          "ayudas": [
+            "Miren el nombre del cliente en el recibo.",
+            "El recibo está a nombre de una de las personas que ya interrogaste.",
+            "Es un apellido de cuatro letras o menos."
+          ]
+        }
+      ]
+    }
+  ],
+  "pistas": {
+    "p_registro_alarma": {
+      "titulo": "Registro del sistema de alarma",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "SISTEMA DE ALARMA LOMBARDI-SEC",
+        "Lunes 20:02  ACTIVADA   usuario: Dueña",
+        "Lunes 23:12  DESARMADA  usuario: Socio",
+        "Lunes 23:34  ACTIVADA   usuario: Socio"
+      ]
+    },
+    "p_nota_guardia": {
+      "titulo": "Nota del guardia de seguridad",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Turno nocturno, lunes.",
+        "22:00 Ronda por el frente. Todo normal.",
+        "23:00 Salgo a fumar al patio trasero. Desde ahí no se ve la entrada.",
+        "23:20 Vuelvo a mi puesto. Vi a una señora con paraguas rojo mirando la vidriera."
+      ]
+    },
+    "p_entrada_cine": {
+      "titulo": "Entrada de cine",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "CINE MAYO",
+        "Función: Lunes, 20:00 hs",
+        "Película: 'La Noche Larga'",
+        "Sala 3, Butaca H12"
+      ]
+    },
+    "p_cartelera_cine": {
+      "titulo": "Cartelera del cine",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "CINE MAYO. Cartelera de la semana",
+        "'La Noche Larga'. Duración: 2 h 05 min",
+        "Funciones: 20:00 y 22:30"
+      ]
+    },
+    "p_llamada_marta": {
+      "titulo": "Registro de llamadas de Marta",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "Lunes 21:40 a 00:25. Llamada saliente a Sofía (hija). Duración: 2 h 45 min."
+      ]
+    },
+    "p_recibo_tintoreria": {
+      "titulo": "Recibo de tintorería",
+      "tipo": "documento",
+      "imprimible": true,
+      "contenido": [
+        "TINTORERÍA EL CISNE",
+        "Cliente: E. Paz",
+        "Retira: lunes",
+        "1 sobretodo gris. Mancha de lluvia."
+      ]
+    },
+    "p_foto_vitrina": {
+      "titulo": "Marca en la vitrina",
+      "tipo": "descripcion",
+      "imprimible": true,
+      "contenido": [
+        "En el borde interno de la vitrina se ve la marca de un guante de cuero.",
+        "Carla nunca usa guantes en el local. Marta tampoco."
+      ]
+    }
+  },
+  "solucion": {
+    "culpable": "ernesto",
+    "motivo": "Ernesto Paz tenía deudas de juego y necesitaba vender el collar.",
+    "metodo": "Usó el usuario Socio de la alarma, entró a las 23:12 y se llevó el collar. Su coartada del cine no lo cubría: la función terminó a las 22:05.",
+    "explicacion": [
+      {
+        "habla": "detective",
+        "texto": "Ernesto Paz fue al cine, sí, pero a la función de las ocho, que terminó a las diez y cinco. Tuvo más de una hora para llegar a la joyería."
+      },
+      {
+        "habla": "detective",
+        "texto": "A las 23:12 desarmó la alarma con su usuario, el de Socio. Solo él y Marta lo tenían, y Marta estuvo casi tres horas al teléfono con su hija."
+      },
+      {
+        "habla": "detective",
+        "texto": "Dejó el recibo de la tintorería a su nombre atrás de la vitrina y una marca de guante de cuero. No hay más vueltas."
+      },
+      {
+        "habla": "detective",
+        "texto": "La señora del paraguas rojo era Dolores Aranda, que volvió a mirar la vidriera por la noche. Una curiosa, nada más. Y Ramón no vio nada porque estaba fumando."
+      }
+    ]
+  },
+  "validacion": {
+    "falsas_pistas": [
+      {
+        "pista": "p_nota_guardia",
+        "explicacion": "Ramón salió a fumar y vio a Dolores, que solo miraba la vidriera. Ni uno ni otra son culpables."
+      }
+    ],
+    "sospechosos_inocentes": {
+      "marta": "Coartada: 2 h 45 min de llamada con su hija entre las 21:40 y las 00:25.",
+      "carla": "No tiene el usuario Socio y no usa guantes en el local.",
+      "ramon": "No tiene el usuario Socio y no tiene acceso a la alarma.",
+      "dolores": "No tiene acceso a la alarma. Solo miró desde afuera."
+    },
+    "culpable_determinado_por": [
+      "p_registro_alarma",
+      "p_entrada_cine",
+      "p_cartelera_cine",
+      "p_recibo_tintoreria"
+    ]
+  }
+}
